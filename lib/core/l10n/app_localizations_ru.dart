@@ -1290,4 +1290,168 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get errorPageUnknownSubtitle =>
       'Произошла непредвиденная ошибка. Попробуйте снова.';
+
+  @override
+  String get activityPageTitle => 'Активность';
+
+  @override
+  String get activityRefreshHealth => 'Обновить данные о здоровье';
+
+  @override
+  String get activityGoalUpdated => 'Цель по шагам обновлена';
+
+  @override
+  String get activityGoalUpdateFailed => 'Не удалось обновить цель';
+
+  @override
+  String get activityTodayTitle => 'Активность за сегодня';
+
+  @override
+  String get activityTodaySteps => 'Шаги за сегодня';
+
+  @override
+  String activityDailyGoal(String count) {
+    return 'Цель на день: $count шагов';
+  }
+
+  @override
+  String get activityTrackSteps => 'Отслеживайте шаги каждый день';
+
+  @override
+  String get activityStepUnit => 'шаги';
+
+  @override
+  String get activityActiveCalories => 'Активные калории';
+
+  @override
+  String get activityDistance => 'Расстояние';
+
+  @override
+  String get activityCalorieUnit => 'ккал';
+
+  @override
+  String get activityDistanceUnit => 'км';
+
+  @override
+  String get activityEstimated => 'Примерно';
+
+  @override
+  String get activityDefaultWeightNote => 'Расчёт для условного веса 70 кг';
+
+  @override
+  String get activityNoSteps => 'Сегодня шаги ещё не зарегистрированы.';
+
+  @override
+  String get activityLocalOnly =>
+      'Расчётная активность отображается только на этом устройстве и не сохранена на сервере.';
+
+  @override
+  String get activityIncomplete =>
+      'Шаги получены. Некоторые показатели недоступны.';
+
+  @override
+  String get activitySyncFailedLocal =>
+      'Активность получена, но не синхронизирована.';
+
+  @override
+  String get activityChecking => 'Проверка данных о здоровье…';
+
+  @override
+  String get activityUnavailable =>
+      'Служба здоровья недоступна на этом устройстве.';
+
+  @override
+  String get activityReadError =>
+      'Не удалось прочитать данные. Проверьте разрешения.';
+
+  @override
+  String get activityConnectPrompt =>
+      'Подключите данные о здоровье для отслеживания шагов.';
+
+  @override
+  String get activityReconnect => 'Подключить снова';
+
+  @override
+  String get activityConnect => 'Подключить';
+
+  @override
+  String get activityRetry => 'Обновить';
+
+  @override
+  String activityGoalOf(String count) {
+    return 'из $count шагов';
+  }
+
+  @override
+  String get activityGoalUnavailable => 'Цель недоступна';
+
+  @override
+  String get activityGoalCompleted => 'Дневная цель достигнута!';
+
+  @override
+  String activityStepsRemaining(String count) {
+    return 'Осталось шагов: $count';
+  }
+
+  @override
+  String get activityStartTracking => 'Начните отслеживать шаги';
+
+  @override
+  String get activityConnectHealth => 'Подключить данные о здоровье';
+
+  @override
+  String get activityChangeGoal => 'Изменить дневную цель';
+
+  @override
+  String get activitySynced => 'Данные об активности синхронизированы.';
+
+  @override
+  String get activityPermissionRequired =>
+      'Требуется доступ к данным о здоровье.';
+
+  @override
+  String get activityIncompleteNoSteps => 'Данные о здоровье неполные.';
+
+  @override
+  String get activitySyncFailed => 'Не удалось прочитать или обновить данные.';
+
+  @override
+  String get activityHistoryTitle => 'Статистика шагов';
+
+  @override
+  String get activityHistoryFailed => 'Не удалось загрузить статистику';
+
+  @override
+  String get activityTotalSteps => 'Всего шагов';
+
+  @override
+  String get activityDailyAverage => 'Среднее за день';
+
+  @override
+  String get activityAverageNote => 'Среднее рассчитывается по дням с данными.';
+
+  @override
+  String get activityHistoryLocalNote =>
+      'Сегодняшние шаги показаны с устройства; история на сервере может отличаться.';
+
+  @override
+  String get activityWeekly => 'Неделя';
+
+  @override
+  String get activityMonthly => 'Месяц';
+
+  @override
+  String get activityGoalTitle => 'Цель по шагам';
+
+  @override
+  String get activityGoalPrompt => 'Сколько шагов вы хотите проходить в день?';
+
+  @override
+  String get activityGoalValidation => 'Введите число от 1 до 999999';
+
+  @override
+  String get activityStepCount => 'Количество шагов';
+
+  @override
+  String get activitySave => 'Сохранить';
 }

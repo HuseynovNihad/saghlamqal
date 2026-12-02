@@ -477,5 +477,76 @@
   "errorPageServerTitle": "Sunucu hatası",
   "errorPageServerSubtitle": "Sunucuda bir sorun oluştu. Lütfen daha sonra tekrar deneyin.",
   "errorPageUnknownTitle": "Bir hata oluştu",
-  "errorPageUnknownSubtitle": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
+  "errorPageUnknownSubtitle": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
+  "activityPageTitle": "Aktivite",
+  "activityRefreshHealth": "Sağlık verilerini yenile",
+  "activityGoalUpdated": "Adım hedefi güncellendi",
+  "activityGoalUpdateFailed": "Hedef güncellenemedi",
+  "activityTodayTitle": "Bugünkü aktivite",
+  "activityTodaySteps": "Bugünkü adımlar",
+  "activityDailyGoal": "Günlük hedef: {count} adım",
+  "activityTrackSteps": "Günlük adımlarını takip et",
+  "activityStepUnit": "adım",
+  "activityActiveCalories": "Aktif kalori",
+  "activityDistance": "Mesafe",
+  "activityCalorieUnit": "kcal",
+  "activityDistanceUnit": "km",
+  "activityEstimated": "Tahmini",
+  "activityDefaultWeightNote": "70 kg referans ağırlığa göre",
+  "activityNoSteps": "Bugün henüz adım kaydedilmedi.",
+  "activityLocalOnly": "Tahmini aktivite yalnızca bu cihazda gösterilir. Sunucu geçmişine kaydedilmedi.",
+  "activityIncomplete": "Adımlar okundu. Bazı veriler mevcut değil.",
+  "activitySyncFailedLocal": "Aktivite okundu ancak sunucuyla eşitlenemedi.",
+  "activityChecking": "Sağlık verileri kontrol ediliyor…",
+  "activityUnavailable": "Bu cihazda sağlık hizmeti kullanılamıyor.",
+  "activityReadError": "Veriler okunamadı. İzinleri kontrol edip tekrar dene.",
+  "activityConnectPrompt": "Adımlarını takip etmek için sağlık verilerini bağla.",
+  "activityReconnect": "Yeniden bağla",
+  "activityConnect": "Bağla",
+  "activityRetry": "Yenile",
+  "activityGoalOf": "{count} adım hedefinden",
+  "activityGoalUnavailable": "Hedef yüklenmedi",
+  "activityGoalCompleted": "Günlük hedefe ulaştın!",
+  "activityStepsRemaining": "{count} adım kaldı",
+  "activityStartTracking": "Adımlarını takip etmeye başla",
+  "activityConnectHealth": "Sağlık verilerini bağla",
+  "activityChangeGoal": "Günlük hedefi değiştir",
+  "activitySynced": "Aktivite verileri eşitlendi.",
+  "activityPermissionRequired": "Sağlık verilerine erişim izni gerekiyor.",
+  "activityIncompleteNoSteps": "Sağlık verileri eksik.",
+  "activitySyncFailed": "Sağlık verileri okunamadı veya yenilenemedi.",
+  "activityHistoryTitle": "Adım istatistikleri",
+  "activityHistoryFailed": "İstatistikler yüklenemedi",
+  "activityTotalSteps": "Toplam adım",
+  "activityDailyAverage": "Günlük ortalama",
+  "activityAverageNote": "Ortalama, veri olan günlere göre hesaplanır.",
+  "activityHistoryLocalNote": "Bugünkü adımlar cihazdan gösterilir; sunucu geçmişi farklı olabilir.",
+  "activityWeekly": "Haftalık",
+  "activityMonthly": "Aylık",
+  "activityGoalTitle": "Adım hedefi",
+  "activityGoalPrompt": "Günde kaç adım atmayı hedefliyorsunuz?",
+  "activityGoalValidation": "1–999999 arasında bir değer girin",
+  "activityStepCount": "Adım sayısı",
+  "activitySave": "Kaydet",
+  "@activityDailyGoal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityGoalOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityStepsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

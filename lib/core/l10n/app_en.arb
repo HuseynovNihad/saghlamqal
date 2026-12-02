@@ -477,5 +477,76 @@
   "errorPageServerTitle": "Server error",
   "errorPageServerSubtitle": "There is a problem with the server. Please try again later.",
   "errorPageUnknownTitle": "Something went wrong",
-  "errorPageUnknownSubtitle": "An unexpected error occurred. Please try again."
+  "errorPageUnknownSubtitle": "An unexpected error occurred. Please try again.",
+  "activityPageTitle": "Activity",
+  "activityRefreshHealth": "Refresh health data",
+  "activityGoalUpdated": "Step goal updated",
+  "activityGoalUpdateFailed": "Could not update goal",
+  "activityTodayTitle": "Today's activity",
+  "activityTodaySteps": "Today's steps",
+  "activityDailyGoal": "Daily goal: {count} steps",
+  "activityTrackSteps": "Track your daily steps",
+  "activityStepUnit": "steps",
+  "activityActiveCalories": "Active calories",
+  "activityDistance": "Distance",
+  "activityCalorieUnit": "kcal",
+  "activityDistanceUnit": "km",
+  "activityEstimated": "Estimated",
+  "activityDefaultWeightNote": "Based on a reference weight of 70 kg",
+  "activityNoSteps": "No steps recorded today yet.",
+  "activityLocalOnly": "Estimated activity is shown on this device only. It has not been saved to server history.",
+  "activityIncomplete": "Steps were read. Some metrics are unavailable.",
+  "activitySyncFailedLocal": "Activity was read, but could not be synced.",
+  "activityChecking": "Checking health data…",
+  "activityUnavailable": "Health services are unavailable on this device.",
+  "activityReadError": "Could not read data. Check permissions and try again.",
+  "activityConnectPrompt": "Connect health data to track your steps.",
+  "activityReconnect": "Reconnect",
+  "activityConnect": "Connect",
+  "activityRetry": "Refresh",
+  "activityGoalOf": "of {count} steps",
+  "activityGoalUnavailable": "Goal unavailable",
+  "activityGoalCompleted": "Daily goal reached!",
+  "activityStepsRemaining": "{count} steps remaining",
+  "activityStartTracking": "Start tracking your steps",
+  "activityConnectHealth": "Connect health data",
+  "activityChangeGoal": "Change daily goal",
+  "activitySynced": "Activity data synced.",
+  "activityPermissionRequired": "Health data permission is required.",
+  "activityIncompleteNoSteps": "Health data is incomplete.",
+  "activitySyncFailed": "Health data could not be read or refreshed.",
+  "activityHistoryTitle": "Step statistics",
+  "activityHistoryFailed": "Could not load statistics",
+  "activityTotalSteps": "Total steps",
+  "activityDailyAverage": "Daily average",
+  "activityAverageNote": "Average is calculated using days with available data.",
+  "activityHistoryLocalNote": "Today's steps are shown from this device; server history may differ.",
+  "activityWeekly": "Weekly",
+  "activityMonthly": "Monthly",
+  "activityGoalTitle": "Step goal",
+  "activityGoalPrompt": "How many steps do you aim for each day?",
+  "activityGoalValidation": "Enter a value from 1 to 999999",
+  "activityStepCount": "Step count",
+  "activitySave": "Save",
+  "@activityDailyGoal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityGoalOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityStepsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

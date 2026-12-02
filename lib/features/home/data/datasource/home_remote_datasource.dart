@@ -60,15 +60,8 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
     final response = await _networkManager.get<Map<String, dynamic>>(
       Endpoints.getMealOfTheDay,
     );
-    log('getMealOfTheDay RAW response: ${response.data}'); // ADD
-    log(
-      'getMealOfTheDay RAW ingredients: ${response.data?['ingredients']}',
-    ); // ADD
 
     final model = MealOfTheDayModel.fromJson(response.data!);
-    log(
-      'getMealOfTheDay PARSED ingredients count: ${model.ingredients?.length}',
-    ); // ADD
 
     return model;
   }

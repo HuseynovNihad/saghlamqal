@@ -605,5 +605,76 @@
   "errorPageServerTitle": "Server xətası",
   "errorPageServerSubtitle": "Serverdə problem baş verdi. Bir az sonra yenidən cəhd edin.",
   "errorPageUnknownTitle": "Xəta baş verdi",
-  "errorPageUnknownSubtitle": "Gözlənilməz bir xəta baş verdi. Yenidən cəhd edin."
+  "errorPageUnknownSubtitle": "Gözlənilməz bir xəta baş verdi. Yenidən cəhd edin.",
+  "activityPageTitle": "Aktivlik",
+  "activityRefreshHealth": "Sağlamlıq məlumatlarını yenilə",
+  "activityGoalUpdated": "Addım hədəfi yeniləndi",
+  "activityGoalUpdateFailed": "Hədəf yenilənmədi",
+  "activityTodayTitle": "Bugünkü aktivlik",
+  "activityTodaySteps": "Bugünkü addımlar",
+  "activityDailyGoal": "Gündəlik hədəf: {count} addım",
+  "@activityDailyGoal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityTrackSteps": "Gündəlik addımlarını izlə",
+  "activityStepUnit": "addım",
+  "activityActiveCalories": "Aktiv kalori",
+  "activityDistance": "Məsafə",
+  "activityCalorieUnit": "kcal",
+  "activityDistanceUnit": "km",
+  "activityEstimated": "Təxmini",
+  "activityDefaultWeightNote": "70 kq referans çəki əsasında",
+  "activityNoSteps": "Bu gün hələ addım qeydə alınmayıb.",
+  "activityLocalOnly": "Təxmini aktivlik bu cihazda göstərilir. Server tarixçəsinə yazılmayıb.",
+  "activityIncomplete": "Addımlar oxundu. Bəzi göstəricilər mövcud deyil.",
+  "activitySyncFailedLocal": "Aktivlik oxundu, amma serverə göndərilmədi.",
+  "activityChecking": "Sağlamlıq məlumatları yoxlanılır…",
+  "activityUnavailable": "Bu cihazda sağlamlıq xidməti əlçatan deyil.",
+  "activityReadError": "Məlumat oxunmadı. İcazələri yoxlayıb yenidən cəhd et.",
+  "activityConnectPrompt": "Addımlarını izləmək üçün sağlamlıq məlumatlarını əlaqələndir.",
+  "activityReconnect": "Yenidən qoş",
+  "activityConnect": "Qoş",
+  "activityRetry": "Yenilə",
+  "activityGoalOf": "{count} addım hədəfindən",
+  "@activityGoalOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityGoalUnavailable": "Hədəf yüklənməyib",
+  "activityGoalCompleted": "Gündəlik hədəfə çatdınız!",
+  "activityStepsRemaining": "{count} addım qalıb",
+  "@activityStepsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStartTracking": "Addımlarını izləməyə başla",
+  "activityConnectHealth": "Sağlamlıq məlumatlarını qoş",
+  "activityChangeGoal": "Gündəlik hədəfi dəyiş",
+  "activitySynced": "Aktivlik məlumatları sinxronlaşdırıldı.",
+  "activityPermissionRequired": "Sağlamlıq məlumatlarına giriş icazəsi lazımdır.",
+  "activityIncompleteNoSteps": "Sağlamlıq məlumatları natamamdır.",
+  "activitySyncFailed": "Sağlamlıq məlumatları oxunmadı və ya yenilənmədi.",
+  "activityHistoryTitle": "Addım statistikası",
+  "activityHistoryFailed": "Statistika yüklənmədi",
+  "activityTotalSteps": "Ümumi addımlar",
+  "activityDailyAverage": "Gündəlik orta",
+  "activityAverageNote": "Orta göstərici məlumat olan günlərə əsasən hesablanır.",
+  "activityHistoryLocalNote": "Bugünkü addımlar cihazdan göstərilir; server tarixçəsi fərqli ola bilər.",
+  "activityWeekly": "Həftəlik",
+  "activityMonthly": "Aylıq",
+  "activityGoalTitle": "Addım hədəfi",
+  "activityGoalPrompt": "Gündəlik neçə addım atmağı hədəfləyirsiniz?",
+  "activityGoalValidation": "1–999999 arası dəyər daxil edin",
+  "activityStepCount": "Addım sayı",
+  "activitySave": "Yadda saxla"
 }

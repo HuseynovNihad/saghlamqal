@@ -477,5 +477,76 @@
   "errorPageServerTitle": "Ошибка сервера",
   "errorPageServerSubtitle": "На сервере возникла проблема. Попробуйте снова позже.",
   "errorPageUnknownTitle": "Произошла ошибка",
-  "errorPageUnknownSubtitle": "Произошла непредвиденная ошибка. Попробуйте снова."
+  "errorPageUnknownSubtitle": "Произошла непредвиденная ошибка. Попробуйте снова.",
+  "activityPageTitle": "Активность",
+  "activityRefreshHealth": "Обновить данные о здоровье",
+  "activityGoalUpdated": "Цель по шагам обновлена",
+  "activityGoalUpdateFailed": "Не удалось обновить цель",
+  "activityTodayTitle": "Активность за сегодня",
+  "activityTodaySteps": "Шаги за сегодня",
+  "activityDailyGoal": "Цель на день: {count} шагов",
+  "activityTrackSteps": "Отслеживайте шаги каждый день",
+  "activityStepUnit": "шаги",
+  "activityActiveCalories": "Активные калории",
+  "activityDistance": "Расстояние",
+  "activityCalorieUnit": "ккал",
+  "activityDistanceUnit": "км",
+  "activityEstimated": "Примерно",
+  "activityDefaultWeightNote": "Расчёт для условного веса 70 кг",
+  "activityNoSteps": "Сегодня шаги ещё не зарегистрированы.",
+  "activityLocalOnly": "Расчётная активность отображается только на этом устройстве и не сохранена на сервере.",
+  "activityIncomplete": "Шаги получены. Некоторые показатели недоступны.",
+  "activitySyncFailedLocal": "Активность получена, но не синхронизирована.",
+  "activityChecking": "Проверка данных о здоровье…",
+  "activityUnavailable": "Служба здоровья недоступна на этом устройстве.",
+  "activityReadError": "Не удалось прочитать данные. Проверьте разрешения.",
+  "activityConnectPrompt": "Подключите данные о здоровье для отслеживания шагов.",
+  "activityReconnect": "Подключить снова",
+  "activityConnect": "Подключить",
+  "activityRetry": "Обновить",
+  "activityGoalOf": "из {count} шагов",
+  "activityGoalUnavailable": "Цель недоступна",
+  "activityGoalCompleted": "Дневная цель достигнута!",
+  "activityStepsRemaining": "Осталось шагов: {count}",
+  "activityStartTracking": "Начните отслеживать шаги",
+  "activityConnectHealth": "Подключить данные о здоровье",
+  "activityChangeGoal": "Изменить дневную цель",
+  "activitySynced": "Данные об активности синхронизированы.",
+  "activityPermissionRequired": "Требуется доступ к данным о здоровье.",
+  "activityIncompleteNoSteps": "Данные о здоровье неполные.",
+  "activitySyncFailed": "Не удалось прочитать или обновить данные.",
+  "activityHistoryTitle": "Статистика шагов",
+  "activityHistoryFailed": "Не удалось загрузить статистику",
+  "activityTotalSteps": "Всего шагов",
+  "activityDailyAverage": "Среднее за день",
+  "activityAverageNote": "Среднее рассчитывается по дням с данными.",
+  "activityHistoryLocalNote": "Сегодняшние шаги показаны с устройства; история на сервере может отличаться.",
+  "activityWeekly": "Неделя",
+  "activityMonthly": "Месяц",
+  "activityGoalTitle": "Цель по шагам",
+  "activityGoalPrompt": "Сколько шагов вы хотите проходить в день?",
+  "activityGoalValidation": "Введите число от 1 до 999999",
+  "activityStepCount": "Количество шагов",
+  "activitySave": "Сохранить",
+  "@activityDailyGoal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityGoalOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityStepsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

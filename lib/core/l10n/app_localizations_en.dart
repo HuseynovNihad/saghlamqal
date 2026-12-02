@@ -1284,4 +1284,171 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorPageUnknownSubtitle =>
       'An unexpected error occurred. Please try again.';
+
+  @override
+  String get activityPageTitle => 'Activity';
+
+  @override
+  String get activityRefreshHealth => 'Refresh health data';
+
+  @override
+  String get activityGoalUpdated => 'Step goal updated';
+
+  @override
+  String get activityGoalUpdateFailed => 'Could not update goal';
+
+  @override
+  String get activityTodayTitle => 'Today\'s activity';
+
+  @override
+  String get activityTodaySteps => 'Today\'s steps';
+
+  @override
+  String activityDailyGoal(String count) {
+    return 'Daily goal: $count steps';
+  }
+
+  @override
+  String get activityTrackSteps => 'Track your daily steps';
+
+  @override
+  String get activityStepUnit => 'steps';
+
+  @override
+  String get activityActiveCalories => 'Active calories';
+
+  @override
+  String get activityDistance => 'Distance';
+
+  @override
+  String get activityCalorieUnit => 'kcal';
+
+  @override
+  String get activityDistanceUnit => 'km';
+
+  @override
+  String get activityEstimated => 'Estimated';
+
+  @override
+  String get activityDefaultWeightNote =>
+      'Based on a reference weight of 70 kg';
+
+  @override
+  String get activityNoSteps => 'No steps recorded today yet.';
+
+  @override
+  String get activityLocalOnly =>
+      'Estimated activity is shown on this device only. It has not been saved to server history.';
+
+  @override
+  String get activityIncomplete =>
+      'Steps were read. Some metrics are unavailable.';
+
+  @override
+  String get activitySyncFailedLocal =>
+      'Activity was read, but could not be synced.';
+
+  @override
+  String get activityChecking => 'Checking health data…';
+
+  @override
+  String get activityUnavailable =>
+      'Health services are unavailable on this device.';
+
+  @override
+  String get activityReadError =>
+      'Could not read data. Check permissions and try again.';
+
+  @override
+  String get activityConnectPrompt =>
+      'Connect health data to track your steps.';
+
+  @override
+  String get activityReconnect => 'Reconnect';
+
+  @override
+  String get activityConnect => 'Connect';
+
+  @override
+  String get activityRetry => 'Refresh';
+
+  @override
+  String activityGoalOf(String count) {
+    return 'of $count steps';
+  }
+
+  @override
+  String get activityGoalUnavailable => 'Goal unavailable';
+
+  @override
+  String get activityGoalCompleted => 'Daily goal reached!';
+
+  @override
+  String activityStepsRemaining(String count) {
+    return '$count steps remaining';
+  }
+
+  @override
+  String get activityStartTracking => 'Start tracking your steps';
+
+  @override
+  String get activityConnectHealth => 'Connect health data';
+
+  @override
+  String get activityChangeGoal => 'Change daily goal';
+
+  @override
+  String get activitySynced => 'Activity data synced.';
+
+  @override
+  String get activityPermissionRequired =>
+      'Health data permission is required.';
+
+  @override
+  String get activityIncompleteNoSteps => 'Health data is incomplete.';
+
+  @override
+  String get activitySyncFailed =>
+      'Health data could not be read or refreshed.';
+
+  @override
+  String get activityHistoryTitle => 'Step statistics';
+
+  @override
+  String get activityHistoryFailed => 'Could not load statistics';
+
+  @override
+  String get activityTotalSteps => 'Total steps';
+
+  @override
+  String get activityDailyAverage => 'Daily average';
+
+  @override
+  String get activityAverageNote =>
+      'Average is calculated using days with available data.';
+
+  @override
+  String get activityHistoryLocalNote =>
+      'Today\'s steps are shown from this device; server history may differ.';
+
+  @override
+  String get activityWeekly => 'Weekly';
+
+  @override
+  String get activityMonthly => 'Monthly';
+
+  @override
+  String get activityGoalTitle => 'Step goal';
+
+  @override
+  String get activityGoalPrompt => 'How many steps do you aim for each day?';
+
+  @override
+  String get activityGoalValidation => 'Enter a value from 1 to 999999';
+
+  @override
+  String get activityStepCount => 'Step count';
+
+  @override
+  String get activitySave => 'Save';
 }

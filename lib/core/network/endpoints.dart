@@ -137,4 +137,16 @@ class Endpoints {
   // ─── About Us ────────────────────────────────────────────
 
   static const String aboutUs = '/about';
+
+  // ─── Activity ───────────────────────────────────────────
+
+  static const String syncDailyActivity = 'activity/daily';
+
+  static const String getTodayActivity = 'activity/today';
+
+  static const String getActivityHistory = 'activity/history';
+
+  static const String getStepGoal = 'activity/step-goal';
+
+  static const String updateStepGoal = 'activity/step-goal';
 }

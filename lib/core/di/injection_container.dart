@@ -1,7 +1,9 @@
 import 'package:get_it/get_it.dart';
 import 'package:kalori_tracker/features/profile/profile_di.dart';
+import 'package:kalori_tracker/features/profile/domain/usecases/get_patient_profile_usecase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/activity/activity_di.dart';
 import '../../features/ai_photo_scan/photo_scan_di.dart';
 import '../../features/auth/auth_di.dart';
 import '../../features/dietitian_invites/dietitian_invites_di.dart';
@@ -21,7 +23,6 @@ import '../storage/token_storage.dart';
 final sl = GetIt.instance;
 
 Future<void> init() async {
-  // ================= LOCAL STORAGE =================
 
   final prefs = await SharedPreferences.getInstance();
 
@@ -39,19 +40,32 @@ Future<void> init() async {
     () => LocaleRepository(sl<SharedPreferences>()),
   );
 
-  // ================= CORE =================
-
   sl.registerLazySingleton<NetworkManager>(() => NetworkManager());
 
-  // ================= FEATURES =================
-
   await initAuth(sl);
+
   await initHome(sl);
+
+  await initProfile(sl);
+
+  await initActivity(
+    sl,
+    weightKgProvider: () async {
+      final profile = await sl<GetPatientProfileUseCase>()().timeout(
+        const Duration(seconds: 5),
+      );
+      return profile.currentWeight;
+    },
+  );
+
   await initScan(sl);
+
   await initFavorites(sl);
+
   await initPhotoScan(sl);
 
   await initWaterReminder(sl);
+
   sl.registerLazySingleton<LocaleCubit>(
     () => LocaleCubit(
       sl<LocaleRepository>(),
@@ -61,7 +75,8 @@ Future<void> init() async {
     ),
   );
 
-  await initProfile(sl);
+
   await initDietitianInvites(sl);
+
   await initDietitians(sl);
 }

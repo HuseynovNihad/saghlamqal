@@ -2393,6 +2393,306 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Gözlənilməz bir xəta baş verdi. Yenidən cəhd edin.'**
   String get errorPageUnknownSubtitle;
+
+  /// No description provided for @activityPageTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktivlik'**
+  String get activityPageTitle;
+
+  /// No description provided for @activityRefreshHealth.
+  ///
+  /// In az, this message translates to:
+  /// **'Sağlamlıq məlumatlarını yenilə'**
+  String get activityRefreshHealth;
+
+  /// No description provided for @activityGoalUpdated.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım hədəfi yeniləndi'**
+  String get activityGoalUpdated;
+
+  /// No description provided for @activityGoalUpdateFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəf yenilənmədi'**
+  String get activityGoalUpdateFailed;
+
+  /// No description provided for @activityTodayTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugünkü aktivlik'**
+  String get activityTodayTitle;
+
+  /// No description provided for @activityTodaySteps.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugünkü addımlar'**
+  String get activityTodaySteps;
+
+  /// No description provided for @activityDailyGoal.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik hədəf: {count} addım'**
+  String activityDailyGoal(String count);
+
+  /// No description provided for @activityTrackSteps.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik addımlarını izlə'**
+  String get activityTrackSteps;
+
+  /// No description provided for @activityStepUnit.
+  ///
+  /// In az, this message translates to:
+  /// **'addım'**
+  String get activityStepUnit;
+
+  /// No description provided for @activityActiveCalories.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv kalori'**
+  String get activityActiveCalories;
+
+  /// No description provided for @activityDistance.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsafə'**
+  String get activityDistance;
+
+  /// No description provided for @activityCalorieUnit.
+  ///
+  /// In az, this message translates to:
+  /// **'kcal'**
+  String get activityCalorieUnit;
+
+  /// No description provided for @activityDistanceUnit.
+  ///
+  /// In az, this message translates to:
+  /// **'km'**
+  String get activityDistanceUnit;
+
+  /// No description provided for @activityEstimated.
+  ///
+  /// In az, this message translates to:
+  /// **'Təxmini'**
+  String get activityEstimated;
+
+  /// No description provided for @activityDefaultWeightNote.
+  ///
+  /// In az, this message translates to:
+  /// **'70 kq referans çəki əsasında'**
+  String get activityDefaultWeightNote;
+
+  /// No description provided for @activityNoSteps.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün hələ addım qeydə alınmayıb.'**
+  String get activityNoSteps;
+
+  /// No description provided for @activityLocalOnly.
+  ///
+  /// In az, this message translates to:
+  /// **'Təxmini aktivlik bu cihazda göstərilir. Server tarixçəsinə yazılmayıb.'**
+  String get activityLocalOnly;
+
+  /// No description provided for @activityIncomplete.
+  ///
+  /// In az, this message translates to:
+  /// **'Addımlar oxundu. Bəzi göstəricilər mövcud deyil.'**
+  String get activityIncomplete;
+
+  /// No description provided for @activitySyncFailedLocal.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktivlik oxundu, amma serverə göndərilmədi.'**
+  String get activitySyncFailedLocal;
+
+  /// No description provided for @activityChecking.
+  ///
+  /// In az, this message translates to:
+  /// **'Sağlamlıq məlumatları yoxlanılır…'**
+  String get activityChecking;
+
+  /// No description provided for @activityUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu cihazda sağlamlıq xidməti əlçatan deyil.'**
+  String get activityUnavailable;
+
+  /// No description provided for @activityReadError.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumat oxunmadı. İcazələri yoxlayıb yenidən cəhd et.'**
+  String get activityReadError;
+
+  /// No description provided for @activityConnectPrompt.
+  ///
+  /// In az, this message translates to:
+  /// **'Addımlarını izləmək üçün sağlamlıq məlumatlarını əlaqələndir.'**
+  String get activityConnectPrompt;
+
+  /// No description provided for @activityReconnect.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən qoş'**
+  String get activityReconnect;
+
+  /// No description provided for @activityConnect.
+  ///
+  /// In az, this message translates to:
+  /// **'Qoş'**
+  String get activityConnect;
+
+  /// No description provided for @activityRetry.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenilə'**
+  String get activityRetry;
+
+  /// No description provided for @activityGoalOf.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} addım hədəfindən'**
+  String activityGoalOf(String count);
+
+  /// No description provided for @activityGoalUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəf yüklənməyib'**
+  String get activityGoalUnavailable;
+
+  /// No description provided for @activityGoalCompleted.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik hədəfə çatdınız!'**
+  String get activityGoalCompleted;
+
+  /// No description provided for @activityStepsRemaining.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} addım qalıb'**
+  String activityStepsRemaining(String count);
+
+  /// No description provided for @activityStartTracking.
+  ///
+  /// In az, this message translates to:
+  /// **'Addımlarını izləməyə başla'**
+  String get activityStartTracking;
+
+  /// No description provided for @activityConnectHealth.
+  ///
+  /// In az, this message translates to:
+  /// **'Sağlamlıq məlumatlarını qoş'**
+  String get activityConnectHealth;
+
+  /// No description provided for @activityChangeGoal.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik hədəfi dəyiş'**
+  String get activityChangeGoal;
+
+  /// No description provided for @activitySynced.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktivlik məlumatları sinxronlaşdırıldı.'**
+  String get activitySynced;
+
+  /// No description provided for @activityPermissionRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Sağlamlıq məlumatlarına giriş icazəsi lazımdır.'**
+  String get activityPermissionRequired;
+
+  /// No description provided for @activityIncompleteNoSteps.
+  ///
+  /// In az, this message translates to:
+  /// **'Sağlamlıq məlumatları natamamdır.'**
+  String get activityIncompleteNoSteps;
+
+  /// No description provided for @activitySyncFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Sağlamlıq məlumatları oxunmadı və ya yenilənmədi.'**
+  String get activitySyncFailed;
+
+  /// No description provided for @activityHistoryTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım statistikası'**
+  String get activityHistoryTitle;
+
+  /// No description provided for @activityHistoryFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Statistika yüklənmədi'**
+  String get activityHistoryFailed;
+
+  /// No description provided for @activityTotalSteps.
+  ///
+  /// In az, this message translates to:
+  /// **'Ümumi addımlar'**
+  String get activityTotalSteps;
+
+  /// No description provided for @activityDailyAverage.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik orta'**
+  String get activityDailyAverage;
+
+  /// No description provided for @activityAverageNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta göstərici məlumat olan günlərə əsasən hesablanır.'**
+  String get activityAverageNote;
+
+  /// No description provided for @activityHistoryLocalNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugünkü addımlar cihazdan göstərilir; server tarixçəsi fərqli ola bilər.'**
+  String get activityHistoryLocalNote;
+
+  /// No description provided for @activityWeekly.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftəlik'**
+  String get activityWeekly;
+
+  /// No description provided for @activityMonthly.
+  ///
+  /// In az, this message translates to:
+  /// **'Aylıq'**
+  String get activityMonthly;
+
+  /// No description provided for @activityGoalTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım hədəfi'**
+  String get activityGoalTitle;
+
+  /// No description provided for @activityGoalPrompt.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik neçə addım atmağı hədəfləyirsiniz?'**
+  String get activityGoalPrompt;
+
+  /// No description provided for @activityGoalValidation.
+  ///
+  /// In az, this message translates to:
+  /// **'1–999999 arası dəyər daxil edin'**
+  String get activityGoalValidation;
+
+  /// No description provided for @activityStepCount.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım sayı'**
+  String get activityStepCount;
+
+  /// No description provided for @activitySave.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get activitySave;
 }
 
 class _AppLocalizationsDelegate

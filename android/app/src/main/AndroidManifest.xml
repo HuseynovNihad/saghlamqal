@@ -1,23 +1,46 @@
+
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Existing permissions -->
+    <!-- ========================================= -->
+    <!-- APPLICATION PERMISSIONS -->
+    <!-- ========================================= -->
+
     <uses-permission android:name="android.permission.CAMERA" />
+
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <uses-permission android:name="android.permission.VIBRATE" />
+
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Health Connect -->
-    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- ========================================= -->
+    <!-- HEALTH CONNECT PERMISSIONS -->
+    <!-- ========================================= -->
 
-    <uses-permission android:name="android.permission.health.READ_STEPS" />
-    <uses-permission android:name="android.permission.health.READ_DISTANCE" />
-    <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+    <uses-permission
+        android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <uses-permission
+        android:name="android.permission.health.READ_STEPS" />
+
+    <uses-permission
+        android:name="android.permission.health.READ_DISTANCE" />
+
+    <uses-permission
+        android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+
+    <!-- ========================================= -->
+    <!-- APPLICATION -->
+    <!-- ========================================= -->
 
     <application
         android:label="SağlamQal"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+
+        <!-- MAIN ACTIVITY -->
 
         <activity
             android:name=".MainActivity"
@@ -33,21 +56,25 @@
                 android:name="io.flutter.embedding.android.NormalTheme"
                 android:resource="@style/NormalTheme" />
 
+            <!-- APP LAUNCHER -->
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Health Connect permission rationale -->
+            <!-- HEALTH CONNECT RATIONALE -->
+
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
 
         </activity>
 
-        <!-- Health Connect privacy / permission usage -->
+        <!-- HEALTH CONNECT PERMISSION USAGE -->
+
         <activity-alias
-            android:name="ViewPermissionUsageActivity"
+            android:name=".ViewPermissionUsageActivity"
             android:exported="true"
             android:targetActivity=".MainActivity"
             android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
@@ -59,9 +86,15 @@
 
         </activity-alias>
 
+        <!-- FLUTTER -->
+
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- ========================================= -->
+        <!-- LOCAL NOTIFICATIONS -->
+        <!-- ========================================= -->
 
         <receiver
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
@@ -74,7 +107,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.QUICKBOOT_POWER_ON" />
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
             </intent-filter>
 
@@ -82,34 +115,45 @@
 
     </application>
 
+    <!-- ========================================= -->
+    <!-- PACKAGE VISIBILITY -->
+    <!-- ========================================= -->
+
     <queries>
 
-        <!-- Health Connect -->
+        <!-- HEALTH CONNECT -->
+
         <package android:name="com.google.android.apps.healthdata" />
 
-        <intent>
-            <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
-        </intent>
+        <!-- TEXT PROCESSING -->
 
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT" />
             <data android:mimeType="text/plain" />
         </intent>
 
+        <!-- HTTPS -->
+
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
         </intent>
+
+        <!-- HTTP -->
 
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="http" />
         </intent>
 
+        <!-- EMAIL -->
+
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="mailto" />
         </intent>
+
+        <!-- INSTAGRAM -->
 
         <package android:name="com.instagram.android" />
 

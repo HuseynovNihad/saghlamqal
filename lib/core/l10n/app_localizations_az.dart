@@ -1266,4 +1266,171 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get errorPageUnknownSubtitle =>
       'Gözlənilməz bir xəta baş verdi. Yenidən cəhd edin.';
+
+  @override
+  String get activityPageTitle => 'Aktivlik';
+
+  @override
+  String get activityRefreshHealth => 'Sağlamlıq məlumatlarını yenilə';
+
+  @override
+  String get activityGoalUpdated => 'Addım hədəfi yeniləndi';
+
+  @override
+  String get activityGoalUpdateFailed => 'Hədəf yenilənmədi';
+
+  @override
+  String get activityTodayTitle => 'Bugünkü aktivlik';
+
+  @override
+  String get activityTodaySteps => 'Bugünkü addımlar';
+
+  @override
+  String activityDailyGoal(String count) {
+    return 'Gündəlik hədəf: $count addım';
+  }
+
+  @override
+  String get activityTrackSteps => 'Gündəlik addımlarını izlə';
+
+  @override
+  String get activityStepUnit => 'addım';
+
+  @override
+  String get activityActiveCalories => 'Aktiv kalori';
+
+  @override
+  String get activityDistance => 'Məsafə';
+
+  @override
+  String get activityCalorieUnit => 'kcal';
+
+  @override
+  String get activityDistanceUnit => 'km';
+
+  @override
+  String get activityEstimated => 'Təxmini';
+
+  @override
+  String get activityDefaultWeightNote => '70 kq referans çəki əsasında';
+
+  @override
+  String get activityNoSteps => 'Bu gün hələ addım qeydə alınmayıb.';
+
+  @override
+  String get activityLocalOnly =>
+      'Təxmini aktivlik bu cihazda göstərilir. Server tarixçəsinə yazılmayıb.';
+
+  @override
+  String get activityIncomplete =>
+      'Addımlar oxundu. Bəzi göstəricilər mövcud deyil.';
+
+  @override
+  String get activitySyncFailedLocal =>
+      'Aktivlik oxundu, amma serverə göndərilmədi.';
+
+  @override
+  String get activityChecking => 'Sağlamlıq məlumatları yoxlanılır…';
+
+  @override
+  String get activityUnavailable =>
+      'Bu cihazda sağlamlıq xidməti əlçatan deyil.';
+
+  @override
+  String get activityReadError =>
+      'Məlumat oxunmadı. İcazələri yoxlayıb yenidən cəhd et.';
+
+  @override
+  String get activityConnectPrompt =>
+      'Addımlarını izləmək üçün sağlamlıq məlumatlarını əlaqələndir.';
+
+  @override
+  String get activityReconnect => 'Yenidən qoş';
+
+  @override
+  String get activityConnect => 'Qoş';
+
+  @override
+  String get activityRetry => 'Yenilə';
+
+  @override
+  String activityGoalOf(String count) {
+    return '$count addım hədəfindən';
+  }
+
+  @override
+  String get activityGoalUnavailable => 'Hədəf yüklənməyib';
+
+  @override
+  String get activityGoalCompleted => 'Gündəlik hədəfə çatdınız!';
+
+  @override
+  String activityStepsRemaining(String count) {
+    return '$count addım qalıb';
+  }
+
+  @override
+  String get activityStartTracking => 'Addımlarını izləməyə başla';
+
+  @override
+  String get activityConnectHealth => 'Sağlamlıq məlumatlarını qoş';
+
+  @override
+  String get activityChangeGoal => 'Gündəlik hədəfi dəyiş';
+
+  @override
+  String get activitySynced => 'Aktivlik məlumatları sinxronlaşdırıldı.';
+
+  @override
+  String get activityPermissionRequired =>
+      'Sağlamlıq məlumatlarına giriş icazəsi lazımdır.';
+
+  @override
+  String get activityIncompleteNoSteps => 'Sağlamlıq məlumatları natamamdır.';
+
+  @override
+  String get activitySyncFailed =>
+      'Sağlamlıq məlumatları oxunmadı və ya yenilənmədi.';
+
+  @override
+  String get activityHistoryTitle => 'Addım statistikası';
+
+  @override
+  String get activityHistoryFailed => 'Statistika yüklənmədi';
+
+  @override
+  String get activityTotalSteps => 'Ümumi addımlar';
+
+  @override
+  String get activityDailyAverage => 'Gündəlik orta';
+
+  @override
+  String get activityAverageNote =>
+      'Orta göstərici məlumat olan günlərə əsasən hesablanır.';
+
+  @override
+  String get activityHistoryLocalNote =>
+      'Bugünkü addımlar cihazdan göstərilir; server tarixçəsi fərqli ola bilər.';
+
+  @override
+  String get activityWeekly => 'Həftəlik';
+
+  @override
+  String get activityMonthly => 'Aylıq';
+
+  @override
+  String get activityGoalTitle => 'Addım hədəfi';
+
+  @override
+  String get activityGoalPrompt =>
+      'Gündəlik neçə addım atmağı hədəfləyirsiniz?';
+
+  @override
+  String get activityGoalValidation => '1–999999 arası dəyər daxil edin';
+
+  @override
+  String get activityStepCount => 'Addım sayı';
+
+  @override
+  String get activitySave => 'Yadda saxla';
 }
