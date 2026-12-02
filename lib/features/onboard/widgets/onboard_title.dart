@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_text_styles.dart';
-import '../../../core/utils/sized_box_extension.dart';
 
 class OnboardTitle extends StatelessWidget {
   final String title;
@@ -28,7 +27,11 @@ class OnboardTitle extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        Row(
+
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 6,
+          runSpacing: 2,
           children: [
             Text(
               titleHighlight,
@@ -37,7 +40,6 @@ class OnboardTitle extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            6.ws,
             Text(emoji, style: const TextStyle(fontSize: 28)),
           ],
         ),

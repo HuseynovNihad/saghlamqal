@@ -51,14 +51,10 @@ class FavoriteRemoteDatasourceImpl implements FavoriteRemoteDatasource {
 
   @override
   Future<List<FavoriteItemModel>> getFavorites() async {
-    log('[FavoriteRemoteDatasource] getFavorites request');
-
     try {
       final response = await _networkManager.get<List<dynamic>>(
         Endpoints.getScanFavorites,
       );
-
-      log('[FavoriteRemoteDatasource] getFavorites response: ${response.data}');
 
       return (response.data as List)
           .map((e) => FavoriteItemModel.fromJson(e as Map<String, dynamic>))
@@ -72,15 +68,11 @@ class FavoriteRemoteDatasourceImpl implements FavoriteRemoteDatasource {
 
   @override
   Future<FavoriteItemModel> addFavorite(AddFavoriteRequestModel request) async {
-    log('[FavoriteRemoteDatasource] addFavorite request: ${request.toJson()}');
-
     try {
       final response = await _networkManager.post<Map<String, dynamic>>(
         Endpoints.addScanFavorite,
         data: request.toJson(),
       );
-
-      log('[FavoriteRemoteDatasource] addFavorite response: ${response.data}');
 
       return FavoriteItemModel.fromJson(response.data!);
     } catch (e, stackTrace) {

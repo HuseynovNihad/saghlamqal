@@ -2,7 +2,7 @@ name: kalori_tracker
 description: "A new Flutter project."
 publish_to: "none"
 
-version: 1.0.0+6
+version: 1.0.0+10
 
 environment:
   sdk: ^3.8.1
@@ -11,6 +11,10 @@ dependencies:
   flutter:
     sdk: flutter
 
+  flutter_localizations:
+    sdk: flutter
+
+  intl: ^0.20.2
   cupertino_icons: ^1.0.8
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.2.3
@@ -31,6 +35,9 @@ dependencies:
   flutter_timezone: ^5.1.0
   google_sign_in: ^7.2.0
   share_plus: ^13.3.0
+  health: ^13.3.2
+  image_picker: ^1.2.3
+  crop_your_image: ^2.0.0
 
 dev_dependencies:
   flutter_test:
@@ -38,6 +45,7 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 
 flutter:
+  generate: true
   uses-material-design: true
 
   assets:

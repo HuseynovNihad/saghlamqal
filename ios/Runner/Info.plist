@@ -1,121 +1,158 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-
 <plist version="1.0">
 <dict>
 
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
+    <!-- ========================================== -->
+    <!-- APP CONFIGURATION -->
+    <!-- ========================================== -->
 
-	<key>CFBundleDevelopmentRegion</key>
-	<string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <true/>
 
-	<key>CFBundleDisplayName</key>
-	<string>SağlamQal</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
 
-	<key>CFBundleExecutable</key>
-	<string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleDisplayName</key>
+    <string>SağlamQal</string>
 
-	<key>CFBundleIdentifier</key>
-	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
 
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 
-	<key>CFBundleName</key>
-	<string>SaglamQal</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
 
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
+    <key>CFBundleName</key>
+    <string>SaglamQal</string>
 
-	<key>CFBundleShortVersionString</key>
-	<string>$(FLUTTER_BUILD_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
 
-	<key>CFBundleSignature</key>
-	<string>????</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(FLUTTER_BUILD_NAME)</string>
 
-	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
 
-	<!-- ============================== -->
-	<!-- Google Sign-In -->
-	<!-- ============================== -->
+    <key>CFBundleVersion</key>
+    <string>$(FLUTTER_BUILD_NUMBER)</string>
 
-	<key>GIDClientID</key>
-	<string>849915398868-jg4dg08pemb7teq0u2emek8vdpqu0l3t.apps.googleusercontent.com</string>
+    <!-- ========================================== -->
+    <!-- GOOGLE SIGN-IN -->
+    <!-- ========================================== -->
 
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
 
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.googleusercontent.apps.849915398868-jg4dg08pemb7teq0u2emek8vdpqu0l3t</string>
-			</array>
-		</dict>
-	</array>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>com.googleusercontent.apps.849915398868-jg4dg08pemb7teq0u2emek8vdpqu0l3t</string>
+            </array>
+        </dict>
+    </array>
 
-	<!-- ============================== -->
-	<!-- iOS -->
-	<!-- ============================== -->
+    <key>GIDClientID</key>
+    <string>849915398868-jg4dg08pemb7teq0u2emek8vdpqu0l3t.apps.googleusercontent.com</string>
 
-	<key>LSRequiresIPhoneOS</key>
-	<true/>
+    <!-- ========================================== -->
+    <!-- IPHONE CONFIGURATION -->
+    <!-- ========================================== -->
 
-	<key>UIApplicationSceneManifest</key>
-	<dict>
-		<key>UIApplicationSupportsMultipleScenes</key>
-		<false/>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
 
-		<key>UISceneConfigurations</key>
-		<dict>
-			<key>UIWindowSceneSessionRoleApplication</key>
-			<array>
-				<dict>
-					<key>UISceneClassName</key>
-					<string>UIWindowScene</string>
+    <!-- ========================================== -->
+    <!-- CAMERA PERMISSION -->
+    <!-- ========================================== -->
 
-					<key>UISceneConfigurationName</key>
-					<string>flutter</string>
+    <key>NSCameraUsageDescription</key>
+    <string>SağlamQal barkodları skan etmək və qidaları analiz etmək üçün kameradan istifadə edir.</string>
 
-					<key>UISceneDelegateClassName</key>
-					<string>FlutterSceneDelegate</string>
+    <!-- ========================================== -->
+    <!-- APPLE HEALTH / HEALTHKIT -->
+    <!-- ========================================== -->
 
-					<key>UISceneStoryboardFile</key>
-					<string>Main</string>
-				</dict>
-			</array>
-		</dict>
-	</dict>
+    <key>NSHealthShareUsageDescription</key>
+    <string>SağlamQal gündəlik addımlarınızı, qət etdiyiniz məsafəni və aktivlik zamanı yandırdığınız kaloriləri göstərmək üçün Apple Health məlumatlarınızı oxumaq istəyir.</string>
 
-	<key>UIApplicationSupportsIndirectInputEvents</key>
-	<true/>
+    <key>NSHealthUpdateUsageDescription</key>
+    <string>SağlamQal gələcəkdə aktivlik məlumatlarını Apple Health-ə yazmaq funksiyası təqdim edərsə, bunun üçün ayrıca icazənizi istəyəcək.</string>
 
-	<key>UILaunchStoryboardName</key>
-	<string>LaunchScreen</string>
+    <!-- ========================================== -->
+    <!-- FLUTTER SCENE CONFIGURATION -->
+    <!-- ========================================== -->
 
-	<key>UIMainStoryboardFile</key>
-	<string>Main</string>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
 
-	<key>UIStatusBarHidden</key>
-	<false/>
+        <key>UISceneConfigurations</key>
+        <dict>
+            <key>UIWindowSceneSessionRoleApplication</key>
+            <array>
+                <dict>
+                    <key>UISceneClassName</key>
+                    <string>UIWindowScene</string>
 
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
+                    <key>UISceneConfigurationName</key>
+                    <string>flutter</string>
 
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
+                    <key>UISceneDelegateClassName</key>
+                    <string>FlutterSceneDelegate</string>
+
+                    <key>UISceneStoryboardFile</key>
+                    <string>Main</string>
+                </dict>
+            </array>
+        </dict>
+    </dict>
+
+    <!-- ========================================== -->
+    <!-- UI CONFIGURATION -->
+    <!-- ========================================== -->
+
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
+
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
+
+    <key>UIMainStoryboardFile</key>
+    <string>Main</string>
+
+    <key>UIStatusBarHidden</key>
+    <false/>
+
+    <!-- ========================================== -->
+    <!-- IPHONE ORIENTATIONS -->
+    <!-- ========================================== -->
+
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- ========================================== -->
+    <!-- IPAD ORIENTATIONS -->
+    <!-- ========================================== -->
+
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
 
 </dict>
 </plist>

@@ -33,11 +33,15 @@ class Endpoints {
 
   static const String updateProfile = 'users/profile';
 
+  static const String uploadAvatar = 'users/me/avatar';
+
+  static const String deleteAvatar = 'users/me/avatar';
+
   static const String changePassword = 'users/change-password';
 
   static const String deleteAccount = 'users/me';
 
-  // ─── Patient Profile ───────────────────────────────────────
+  // ─── Patient Profile ─────────────────────────────────────
 
   static const String getPatientProfile = 'patient-profile/me';
 
@@ -51,6 +55,30 @@ class Endpoints {
 
   static const String getActivityLogs = 'patient-profile/activity-logs';
 
+  // ─── Dietitian ───────────────────────────────────────────
+
+  static const String getMyDietitian = 'dietitian-patients/my-dietitian';
+
+  // ─── Dietitian Invites ───────────────────────────────────
+
+  static const String getDietitianInvites = 'dietitian-patients/my-invites';
+
+  static String acceptDietitianInvite(String id) =>
+      'dietitian-patients/$id/accept';
+
+  static String rejectDietitianInvite(String id) =>
+      'dietitian-patients/$id/reject';
+
+  // ─── Patient Diet Plan ───────────────────────────────────
+
+  static const String getActiveDietPlan = 'patient/diet-plan';
+
+  static const String getDietPlanHistory = 'patient/diet-plan/history';
+
+  static const String getDietPlanCheckIns = 'patient/diet-plan/check-ins';
+
+  static const String updateDietPlanCheckIn = 'patient/diet-plan/check-ins';
+
   // ─── Nutrition ───────────────────────────────────────────
 
   static const String getNutrition = 'nutrition';
@@ -61,7 +89,7 @@ class Endpoints {
 
   static const String addWaterLog = 'hydration/log';
 
-  // ─── Photo Scan ───────────────────────────────────────────
+  // ─── Photo Scan ──────────────────────────────────────────
 
   static const String analyzeScan = 'photo-scan/analyze';
 
@@ -77,7 +105,7 @@ class Endpoints {
 
   static String deleteScanFavorite(String id) => 'photo-scan/favorites/$id';
 
-  // ─── Collections ───────────────────────────────────────────
+  // ─── Collections ─────────────────────────────────────────
 
   static const String getCollections = 'collections';
 
@@ -94,7 +122,7 @@ class Endpoints {
   static String removeCollectionItem(String id, String itemId) =>
       'collections/$id/items/$itemId';
 
-  // ─── Meal ───────────────────────────────────────────────
+  // ─── Meal ────────────────────────────────────────────────
 
   static const String getMealOfTheDay = 'meal/today';
 
@@ -106,7 +134,19 @@ class Endpoints {
 
   static const String privacyPolicy = 'terms/privacy-policy';
 
-  // ─── About Us ───────────────────────────────────────────────
+  // ─── About Us ────────────────────────────────────────────
 
   static const String aboutUs = '/about';
+
+  // ─── Activity ───────────────────────────────────────────
+
+  static const String syncDailyActivity = 'activity/daily';
+
+  static const String getTodayActivity = 'activity/today';
+
+  static const String getActivityHistory = 'activity/history';
+
+  static const String getStepGoal = 'activity/step-goal';
+
+  static const String updateStepGoal = 'activity/step-goal';
 }

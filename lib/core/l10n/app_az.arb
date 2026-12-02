@@ -1,0 +1,680 @@
+{
+  "@@locale": "az",
+  "languageTitle": "Dil seçimi",
+  "systemLanguage": "Sistem dili",
+  "continueButton": "Davam et",
+  "settingsTitle": "Ayarlar",
+  "languageSaveError": "Dil seçimi saxlanmadı. Yenidən cəhd edin",
+  "authGenericError": "Xəta baş verdi, yenidən cəhd edin",
+  "authEmailLabel": "Email",
+  "authEmailHint": "Emailinizi daxil edin",
+  "authEmailExample": "example@email.com",
+  "authEmailRequired": "Email daxil edin",
+  "authEmailInvalid": "Düzgün email daxil edin",
+  "authPasswordLabel": "Şifrə",
+  "authPasswordHint": "Şifrənizi daxil edin",
+  "authPasswordRequired": "Şifrə daxil edin",
+  "authPasswordMinLength": "Şifrə ən az 6 simvol olmalıdır",
+  "authConfirmPasswordLabel": "Şifrəni təsdiqlə",
+  "authConfirmPasswordHint": "Şifrənizi təkrar daxil edin",
+  "authConfirmPasswordRequired": "Şifrəni təsdiqləyin",
+  "authPasswordsDoNotMatch": "Şifrələr uyğun deyil",
+  "authLoginTitle": "Daxil ol",
+  "authLoginButton": "Daxil ol",
+  "authForgotPasswordLink": "Şifrənizi unutmusunuz?",
+  "authOr": "və ya",
+  "authContinueWithGoogle": "Google ilə davam et",
+  "authNoAccount": "Hesabın yoxdur?",
+  "authRegisterLink": "Qeydiyyat",
+  "authHaveAccount": "Hesabın var?",
+  "authRegisterButton": "Qeydiyyatdan keç",
+  "authFirstNameLabel": "Ad",
+  "authFirstNameHint": "Adınızı daxil edin",
+  "authLastNameLabel": "Soyad",
+  "authLastNameHint": "Soyadınızı daxil edin",
+  "authGoogleIdTokenMissing": "Google ID token alınmadı. Yenidən cəhd edin.",
+  "authGoogleLoginFailed": "Google ilə giriş mümkün olmadı. Yenidən cəhd edin.",
+  "authGoogleLoginError": "Google ilə giriş zamanı xəta baş verdi.",
+  "authGoogleCredentialsMissing": "Google giriş məlumatları alınmadı",
+  "authAccountDeactivatedTitle": "Hesab deaktivdir",
+  "authAccountDeactivatedMessage": "Hesabınız deaktiv edilmişdir. Yenidən aktivləşdirmək üçün emailinizə doğrulama kodu göndəriləcək.",
+  "authReactivateButton": "Aktivləşdir",
+  "authPasswordNotSetTitle": "Şifrə təyin edilməyib",
+  "authPasswordNotSetMessage": "Bu hesab Google ilə yaradılıb. Email və şifrə ilə daxil olmaq üçün hesabınıza şifrə təyin edin.",
+  "authSetPasswordButton": "Şifrə təyin et",
+  "authForgotPasswordTitle": "Şifrəni Unutdum",
+  "authForgotPasswordDescription": "Email ünvanınızı daxil edin, şifrə sıfırlama kodu göndərəcəyik",
+  "authPasswordResetCodeSent": "Şifrə sıfırlama kodu göndərildi",
+  "authSendCodeButton": "Kodu Göndər",
+  "authBackButton": "Geri qayıt",
+  "authNewPasswordTitle": "Yeni Şifrə",
+  "authNewPasswordDescription": "Yeni şifrənizi daxil edin",
+  "authNewPasswordLabel": "Yeni şifrə",
+  "authPasswordResetSuccess": "Şifrəniz uğurla yeniləndi",
+  "authUpdatePasswordButton": "Şifrəni Yenilə",
+  "authOtpCodeResent": "Yeni kod göndərildi",
+  "authOtpDidNotReceive": "Kodu almadınız?",
+  "authOtpResend": "Yenidən göndər",
+  "authOtpSecondsRemaining": "{seconds} san",
+  "@authOtpSecondsRemaining": {
+    "description": "OTP resend countdown",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authOtpEmailVerificationTitle": "Email Təsdiqləmə",
+  "authOtpPasswordResetTitle": "Şifrə Sıfırlama",
+  "authOtpAccountRestoreTitle": "Hesab Bərpası",
+  "authOtpEmailVerificationDescription": "Emailinizə göndərilən 6 rəqəmli kodu daxil edin",
+  "authOtpPasswordResetDescription": "Şifrənizi yeniləmək üçün emailinizə göndərilən 6 rəqəmli kodu daxil edin",
+  "authOtpAccountRestoreDescription": "Hesabınızı bərpa etmək üçün emailinizə göndərilən 6 rəqəmli kodu daxil edin",
+  "authPhoneNumberLabel": "Telefon nömrəsi",
+  "authRegistrationBack": "Geri",
+  "authRegistrationStep": "Qeydiyyat {current} / {total}",
+  "@authRegistrationStep": {
+    "description": "Registration step indicator",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "profileBirthdayRequired": "Doğum tarixini seçin",
+  "profileGenderRequired": "Cins seçin",
+  "profileActivityLevelRequired": "Aktivlik səviyyəsi seçin",
+  "profileGoalRequired": "Məqsəd seçin",
+  "profileWeightHeightInvalid": "Çəki və boy məlumatlarını düzgün daxil edin",
+  "profilePersonalInfoTitle": "Şəxsi məlumatlar",
+  "profilePersonalInfoDescription": "Sizi daha yaxşı tanımaq üçün əsas məlumatları tamamlayın.",
+  "profileBodyMetricsTitle": "Bədən göstəriciləri",
+  "profileBodyMetricsDescription": "Boy və çəki məlumatlarınız gündəlik ehtiyacların hesablanmasına kömək edir.",
+  "profileActivityLevelTitle": "Aktivlik səviyyəsi",
+  "profileActivityLevelDescription": "Adi gününüzə ən yaxın fiziki aktivlik səviyyəsini seçin.",
+  "profileGoalTitle": "Məqsədiniz",
+  "profileGoalDescription": "SağlamQal planınızı seçdiyiniz məqsədə uyğun fərdiləşdirəcək.",
+  "profileLastStep": "Son addım",
+  "profileCompleteTitle": "Profilinizi tamamlayaq",
+  "profileCompleteDescription": "Sizə uyğun kalori və qidalanma planı hazırlamaq üçün bir neçə məlumat lazımdır.",
+  "profileTargetWeightLabel": "Hədəf çəki",
+  "profileOptional": "İstəyə bağlı",
+  "profileTargetWeightHint": "Məsələn: 65",
+  "profileInvalidWeight": "Düzgün çəki daxil edin",
+  "profileWeightRangeError": "Çəki 20-500 kq aralığında olmalıdır",
+  "profilePrivacyNote": "Məlumatlarınız yalnız sizə uyğun fərdi plan yaratmaq üçün istifadə olunur.",
+  "profileCompleteButton": "Profili tamamla",
+  "profileBirthdayLabel": "Doğum tarixi",
+  "profileBirthdaySelect": "Doğum tarixini seçin",
+  "profileBirthdayWithAge": "{date} ({age} yaş)",
+  "@profileBirthdayWithAge": {
+    "description": "Formatted birthday with calculated age",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "profileGenderLabel": "Cins",
+  "profileGenderMale": "Kişi",
+  "profileGenderFemale": "Qadın",
+  "profileWeightLabel": "Çəki",
+  "profileHeightLabel": "Boy",
+  "unitKg": "kq",
+  "unitCm": "sm",
+  "activitySedentaryLabel": "Oturaq",
+  "activitySedentaryDescription": "Demək olar ki, heç bir fiziki aktivlik yoxdur",
+  "activityLightLabel": "Az aktiv",
+  "activityLightDescription": "Həftədə 1-3 gün yüngül idman",
+  "activityModerateLabel": "Orta aktiv",
+  "activityModerateDescription": "Həftədə 3-5 gün orta səviyyəli idman",
+  "activityActiveLabel": "Çox aktiv",
+  "activityActiveDescription": "Həftədə 6-7 gün intensiv idman",
+  "activityVeryActiveLabel": "Həddindən çox aktiv",
+  "activityVeryActiveDescription": "Gündə 2 dəfə idman və ya ağır fiziki iş",
+  "goalLoseWeightLabel": "Çəki itirmək",
+  "goalLoseWeightDescription": "Kalori defisiti ilə arıqlamaq istəyirəm",
+  "goalMaintainWeightLabel": "Çəkini saxlamaq",
+  "goalMaintainWeightDescription": "Hazırkı çəkimi qorumaq istəyirəm",
+  "goalGainWeightLabel": "Çəki artırmaq",
+  "goalGainWeightDescription": "Kalori profisiti ilə çəki qazanmaq istəyirəm",
+  "validationRequired": "Bu sahə boş qala bilməz",
+  "validationPhoneRequired": "Telefon nömrəsi daxil edin",
+  "validationPhoneDigitsOnly": "Telefon yalnız rəqəmlərdən ibarət olmalıdır",
+  "validationPhoneInvalid": "Düzgün telefon nömrəsi daxil edin",
+  "homeGreetingMorning": "Sabahınız xeyir",
+  "homeGreetingAfternoon": "Günortanız xeyir",
+  "homeGreetingEvening": "Axşamınız xeyir",
+  "homeGuest": "Qonaq",
+  "homeTodayStoryReady": "Bugünkü hekayən başlamağa hazırdır.",
+
+  "navHome": "Ana səhifə",
+  "navFavorites": "Favoritlər",
+  "navProfile": "Profilim",
+
+  "homePhotoScanTitle": "Şəklini çək,\nkaloriləri öyrən",
+  "homePhotoScanSubtitle": "Saniyələr içində kalorilərini öyrən",
+  "homePhotoScanOpenCamera": "Kameranı aç",
+
+  "homeGuestPreviewTitle": "Sağlıqlı həyat\nsənin əlindədir.",
+  "homeGuestFeatureCalories": "Gündəlik kalori & makro izləmə",
+  "homeGuestFeatureHydration": "Su istehlakı monitorinqi",
+  "homeGuestFeatureHistory": "Oxuduğun məhsulların tarixi",
+
+  "homeDailyRecommendation": "Gündəlik tövsiyə",
+
+  "macroProtein": "Zülal",
+  "macroCarbohydrate": "Karbohidrat",
+  "macroFat": "Yağ",
+
+  "nutritionEnergyUpper": "ENERJİ",
+  "nutritionDurationUpper": "MÜDDƏT",
+  "nutritionServingUpper": "PORSİYA",
+  "nutritionProteinUpper": "ZÜLAL",
+  "nutritionCarbohydrateUpper": "KARBOHİDRAT",
+  "nutritionCarbsShortUpper": "KARBO",
+  "nutritionFatUpper": "YAĞ",
+
+  "unitKcal": "kcal",
+  "unitGram": "q",
+  "unitMinuteShort": "dəq",
+  "unitPerson": "nəfər",
+  "unitLiter": "L",
+
+  "homeHydrationTitle": "Hidrasiya",
+  "homeHydrationRecommendation": "Tövsiyə: {value}",
+  "@homeHydrationRecommendation": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "homeMealOfTheDayUpper": "GÜNÜN YEMƏYİ",
+  "homeViewRecipe": "Reseptə baxın",
+  "homeIngredients": "Tərkiblər",
+  "homePreparationSteps": "Hazırlama mərhələləri",
+
+  "homeRecentProductsTitle": "Son oxudulanlar",
+  "homeViewAll": "Hamısına bax",
+  "homeRecentProductsCount": "{count} məhsul",
+  "@homeRecentProductsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "homeNoProductsScanned": "Hələ heç bir məhsul\noxudulmayıb",
+  "homeScanProductsHint": "Məhsulları əlavə etmək üçün barkodu scan edin",
+  "homeScanNow": "İndi scan et",
+
+  "commonProduct": "Məhsul",
+  "commonVitamins": "Vitaminlər",
+
+  "commonTodayAt": "Bugün, {time}",
+  "@commonTodayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+
+  "commonYesterdayAt": "Dünən, {time}",
+  "@commonYesterdayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+
+  "homeProductAddedFavorite": "{product} favoritlərə əlavə edildi",
+  "@homeProductAddedFavorite": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+
+  "homeProductRemovedFavorite": "{product} favoritlərdən silindi",
+  "@homeProductRemovedFavorite": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+
+  "homeBarcodeScanTitle": "Barkod Oxut",
+  "homeBarcodeScanSubtitle": "Məhsulun kalorisini dərhal öyrən",
+  "photoScanTitle": "Şəkillə axtar",
+
+  "photoScanTipGoodLight": "Yaxşı işıq",
+  "photoScanTipFitFrame": "Çərçivəyə sığdırın",
+  "photoScanTipKeepSteady": "Sabit saxlayın",
+
+  "photoScanAnalyzingTitle": "Məhsul analiz edilir...",
+  "photoScanAnalyzingDuration": "Bu adətən 10-15 saniyə çəkir",
+  "photoScanAnalyzingExtended": "Bir az da davam edir, xahiş edirik gözləyin...",
+
+  "photoScanStepCapturedTitle": "Şəkil uğurla çəkildi",
+  "photoScanStepCapturedSubtitle": "Keyfiyyət yoxlanıldı",
+  "photoScanStepAnalyzingTitle": "Məhsul analiz edilir",
+  "photoScanStepAnalyzingSubtitle": "AI görüntünü araşdırır",
+  "photoScanStepSearchingTitle": "Uyğun məhsul axtarılır",
+  "photoScanStepSearchingSubtitle": "Verilənlər bazasında axtarış",
+  "photoScanStepPreparingTitle": "Nəticə hazırlanır",
+  "photoScanStepPreparingSubtitle": "Məlumatlar hazırlanır",
+  "photoScanStepCompleted": "Tamamlandı",
+
+  "photoScanErrorTitle": "Xəta baş verdi",
+
+  "photoScanNotFoodTitle": "Qida aşkarlanmadı",
+  "photoScanNotFoodDescription": "Zəhmət olmasa yeyəcək və ya içəcək şəklini çəkin.",
+
+  "photoScanNutritionValues": "{amount} {unit} üzrə qida dəyərləri",
+  "@photoScanNutritionValues": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+
+  "photoScanCalories": "Kalori",
+  "photoScanAgain": "Yenidən çək",
+
+  "unitMilligram": "mq",
+  "networkTimeoutError": "Bağlantı vaxtı bitdi. İnterneti yoxlayın.",
+  "networkServerError": "Server xətası baş verdi.",
+  "networkNoConnectionError": "İnternet bağlantısı yoxdur.",
+  "networkUnexpectedError": "Gözlənilməz bir xəta baş verdi.",
+  "favoritesGuestTitle": "Sağlam seçimlərini\nsaxla",
+  "favoritesGuestSubtitle": "Oxutduğun məhsulları əlavə et,\nkalori və dəyərlərini izlə.",
+  "favoritesGuestFeatureSaveProducts": "Məhsulları saxla",
+  "favoritesGuestFeatureCreateCollections": "Kolleksiyalar yarat",
+  "favoritesGuestFeatureFindAnytime": "İstənilən vaxt tap",
+  "favoritesSearchHint": "Axtar...",
+  "favoritesSavedProducts": "Saxlanılmış məhsullar",
+  "favoritesTitle": "Favoritlər",
+  "favoritesSavedCount": "{count, plural, =0{Heç bir məhsul saxlanılmayıb} =1{1 məhsul saxlanılıb} other{{count} məhsul saxlanılıb}}",
+  "@favoritesSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesEmptyTitle": "Hələ heç nə saxlanılmayıb",
+  "favoritesEmptySubtitle": "Məhsulları tarayaraq favoritlərə əlavə et",
+  "favoritesRetry": "Yenidən cəhd et",
+  "favoritesCreateCollectionTitle": "Yeni kolleksiya",
+  "favoritesCollectionNameHint": "Kolleksiya adı...",
+  "favoritesSelectIcon": "İkon seç",
+  "favoritesCreate": "Yarat",
+  "favoritesNew": "Yeni",
+
+  "favoritesIconGym": "İdman",
+  "favoritesIconBreakfast": "Səhər yeməyi",
+  "favoritesIconLunch": "Nahar",
+  "favoritesIconDinner": "Axşam yeməyi",
+  "favoritesIconSnack": "Ara yemək",
+  "favoritesIconSalad": "Salat",
+  "favoritesIconFruit": "Meyvə",
+  "favoritesIconDrink": "İçki",
+  "favoritesIconDiet": "Pəhriz",
+  "favoritesIconProtein": "Protein",
+  "favoritesIconVegan": "Vegan",
+  "favoritesIconDessert": "Desert",
+
+  "favoritesCollectionItemCount": "{count, plural, =0{0 məhsul} =1{1 məhsul} other{{count} məhsul}}",
+  "@favoritesCollectionItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "favoritesCaloriesValue": "{value} kkal",
+  "@favoritesCaloriesValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+
+  "favoritesProteinValue": "{value} q Z",
+  "@favoritesProteinValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+
+  "favoritesCarbsValue": "{value} q K",
+  "@favoritesCarbsValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingFirstTitle": "Sağlamlığına doğru",
+  "onboardingFirstHighlight": "ilk addım",
+  "onboardingFirstSubtitle": "SağlamQal ilə hər gün nə yediyini bil, izlə və daha yaxşı seç. Kameranı tut, qalanını biz edək.",
+
+  "onboardingSecondTitle": "Şəkil çək",
+  "onboardingSecondHighlight": "hər şeyi öyrən",
+  "onboardingSecondSubtitle": "Şəkil çək — AI saniyələr içində kalorini və qida dəyərini göstərsin.",
+
+  "onboardingThirdTitle": "Susuz qalma",
+  "onboardingThirdHighlight": "xatırladaq",
+  "onboardingThirdSubtitle": "Gün ərzində su içməni izlə. Vaxtı gələndə SağlamQal sənə xatırladacaq.",
+
+  "onboardingFourthTitle": "Sevdiklərini saxla",
+  "onboardingFourthHighlight": "keçmişinə bax",
+  "onboardingFourthSubtitle": "Bəyəndiklərini favoritlərə əlavə et. Bütün scan tarixçən bir yerdə.",
+
+  "onboardingFifthTitle": "Bu gün",
+  "onboardingFifthHighlight": "nə bişirək?",
+  "onboardingFifthSubtitle": "Hər gün yeni, sağlam reseptlər. Maddələrdən addım-addım izahatına qədər.",
+
+  "onboardingStart": "Başla",
+  "onboardingContinue": "Davam et",
+  "onboardingLetsStart": "Başlayaq",
+  "onboardingSkip": "Keç →",
+  "waterReminderTitle": "Su xatırlatması",
+  "waterReminderUpcoming": "Növbəti su xatırlatması",
+  "waterReminderDisabled": "Su xatırlatması aktiv deyil",
+
+  "waterReminderNextTime": "Növbəti xatırlatma: {time}",
+  "@waterReminderNextTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+
+  "waterReminderPermissionDenied": "Bildiriş icazəsi verilmədi. Ayarlardan aktiv edin.",
+
+  "waterReminderChannelName": "Su xatırlatması",
+  "waterReminderChannelDescription": "Gün ərzində su içməyi xatırladır",
+
+  "waterReminderNotificationMorningStart": "🌅 Günə su ilə başla!",
+  "waterReminderNotificationMorning": "☀️ Səhər suyunu içdin?",
+  "waterReminderNotificationBeforeLunch": "💧 Nahardan əvvəl su vaxtı!",
+  "waterReminderNotificationAfterLunch": "🥗 Nahardan sonra su iç!",
+  "waterReminderNotificationEnergy": "⚡ Enerji üçün su iç!",
+  "waterReminderNotificationAfternoon": "🌿 Günortadan sonra su vaxtı!",
+  "waterReminderNotificationBeforeDinner": "🍽️ Axşam yeməyindən əvvəl su iç!",
+  "waterReminderNotificationLastGlass": "🌙 Günün son stəkanı!",
+  "waterReminderNotificationDefault": "💧 Su içmə vaxtıdır!",
+
+  "waterReminderMessageOne": "Bir stəkan su iç, özünü yaxşı hiss et! 🌊",
+  "waterReminderMessageTwo": "Susuzluq yorğunluq gətirir. Su vaxtıdır! 💪",
+  "waterReminderMessageThree": "Sağlam qalmaq üçün bir stəkan su iç! ✨",
+  "waterReminderMessageFour": "Bədəninin suya ehtiyacı var. Özünə qayğı göstər! 💧",
+  "waterReminderMessageFive": "Bir nəfəs al və bir stəkan su iç! 🌿",
+  "waterReminderMessageSix": "Günortadan sonra da su içməyi unutma! 💦",
+  "waterReminderMessageSeven": "Nahardan əvvəl bir stəkan su iç! 🥗",
+  "waterReminderMessageEight": "Axşam yeməyindən əvvəl su içməyi unutma! 🍽️",
+  "profileTitle": "Profil",
+
+  "profileGuestTitle": "Profilinə\ndaxil ol",
+  "profileGuestSubtitle": "Profil məlumatlarını idarə et,\ntənzimləmələrini öz zövqünə uyğunlaşdır.",
+  "profileGuestFeatureEdit": "Profil məlumatlarını redaktə et",
+  "profileGuestFeatureSettings": "Parametrləri idarə et",
+  "profileGuestFeaturePrivacy": "Məxfilik və təhlükəsizliyi idarə et",
+
+  "profileSectionAccountSettings": "Hesab və Parametrlər",
+  "profileSectionNotifications": "Bildirişlər",
+  "profileSectionSupport": "Dəstək",
+
+  "profileEditMenu": "Profili redaktə et",
+  "profilePatientCodeMenu": "Pasiyent kodum",
+
+  "privacyPolicyTitle": "Məxfilik Siyasəti",
+  "termsOfServiceTitle": "İstifadəçi Şərtləri",
+  "aboutUsTitle": "Haqqımızda",
+
+  "profileLogout": "Çıxış",
+  "profileLogoutTitle": "Çıxış et",
+  "profileLogoutMessage": "Hesabınızdan çıxmaq istədiyinizə əminsiniz?",
+
+  "profileDeleteAccount": "Hesabı sil",
+  "profileDeleteAccountMessage": "Hesabınız deaktiv ediləcək. İstədiyiniz zaman yenidən aktivləşdirə bilərsiniz.",
+  "profileDeleteConfirm": "Sil",
+
+  "profileLoadFailed": "Məlumat yüklənmədi",
+  "profileLoadErrorDescription": "İnternet bağlantınızı yoxlayıb yenidən cəhd edin.",
+  "profileRetry": "Yenidən cəhd et",
+
+  "patientCodeTitle": "Pasiyent kodum",
+  "patientCodeCopied": "Pasiyent kodu kopyalandı",
+
+  "patientCodeShareText": "SağlamQal pasiyent kodum: {patientCode}",
+  "@patientCodeShareText": {
+    "placeholders": {
+      "patientCode": {
+        "type": "String"
+      }
+    }
+  },
+
+  "patientCodeShareSubject": "SağlamQal pasiyent kodu",
+  "patientCodeCopy": "Kodu kopyala",
+  "patientCodeShare": "Paylaş",
+
+  "patientCodeHeaderTitle": "Dietoloqunuz sizi bu kodla tapa bilər",
+  "patientCodeHeaderDescription": "Aşağıdakı kodu dietoloqunuzla paylaşın. O, bu kod vasitəsilə sizi tapıb pasiyent kimi dəvət edə bilər.",
+
+  "patientCodeLabel": "Pasiyent kodu",
+  "patientCodePrivacyNote": "Kodunuzu yalnız əlaqə qurmaq istədiyiniz dietoloqla paylaşın.",
+
+  "patientCodeNotFoundTitle": "Pasiyent kodu tapılmadı",
+  "patientCodeNotFoundDescription": "Hazırda hesabınız üçün pasiyent kodu mövcud deyil.",
+
+  "profileEditTitle": "Profil redaktəsi",
+  "profileImageCaptureError": "Şəkil çəkilərkən xəta baş verdi",
+  "profileImageSelectionError": "Şəkil seçilərkən xəta baş verdi",
+  "profileNoChanges": "Heç bir dəyişiklik yoxdur",
+  "profileAvatarUpdated": "Profil şəkli yeniləndi",
+  "profileAvatarDeleted": "Profil şəkli silindi",
+  "profileSaved": "Profil yadda saxlanıldı",
+
+  "aboutUsEmail": "E-poçt",
+  "aboutUsWebsite": "Vebsayt",
+
+  "aboutUsInvalidLink": "Keçərsiz link: {url}",
+  "@aboutUsInvalidLink": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+
+  "aboutUsLinkOpenFailed": "Link açıla bilmədi: {url}",
+  "@aboutUsLinkOpenFailed": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+
+  "aboutUsLinkError": "Xəta baş verdi: {error}",
+  "@aboutUsLinkError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileEditPersonalInfo": "Şəxsi məlumatlar",
+  "profileEditFirstName": "Ad",
+  "profileEditFirstNameHint": "Adınızı daxil edin",
+  "profileEditLastName": "Soyad",
+  "profileEditLastNameHint": "Soyadınızı daxil edin",
+  "profileEditEmail": "Email",
+  "profileEditPhone": "Əlaqə nömrəsi",
+  "profileEditBirthday": "Doğum tarixi",
+  "profileEditBirthdayHint": "Doğum tarixinizi seçin",
+
+  "profileEditPhysicalInfo": "Fiziki məlumatlar",
+  "profileEditHeight": "Boy",
+  "profileEditCurrentWeight": "Cari çəki",
+  "profileEditTargetWeight": "Hədəf çəki",
+  "profileEditUnitCm": "sm",
+  "profileEditUnitKg": "kq",
+  "profileEditProgressMessage": "Əla gedir! Doğru yoldasan.",
+
+  "profileEditPreferences": "Tərcihlər",
+  "profileEditGender": "Cins",
+  "profileEditActivityLevel": "Aktivlik səviyyəsi",
+  "profileEditGoal": "Hədəfin",
+  "profileEditConsistencyHint": "Ardıcıllıq önəmlidir. Kiçik addımlar böyük dəyişikliklərə aparır!",
+
+  "profileGenderMale": "Kişi",
+  "profileGenderFemale": "Qadın",
+
+  "profileActivitySedentary": "Hərəkətsiz",
+  "profileActivityLight": "Az aktiv",
+  "profileActivityModerate": "Orta aktiv",
+  "profileActivityActive": "Aktiv",
+  "profileActivityVeryActive": "Çox aktiv",
+
+  "profileGoalLoseWeight": "Arıqlamaq",
+  "profileGoalMaintainWeight": "Çəkini saxlamaq",
+  "profileGoalGainWeight": "Kökəlmək",
+
+  "profileAvatarChangeTitle": "Profil şəklini dəyiş",
+  "profileAvatarChangeSubtitle": "Yeni şəkil çək və ya qalereyadan seç",
+  "profileAvatarCamera": "Kamera",
+  "profileAvatarCameraSubtitle": "Yeni şəkil çək",
+  "profileAvatarGallery": "Qalereya",
+  "profileAvatarGallerySubtitle": "Şəkillərdən seç",
+  "profileAvatarDelete": "Profil şəklini sil",
+
+  "profileAvatarCropTitle": "Profil şəklini seç",
+  "profileAvatarCropArea": "Profil şəklində görünəcək hissə",
+  "profileAvatarCropMoveHint": "Şəkli sürüşdür və yaxınlaşdır",
+  "profileAvatarCropDone": "Hazırdır",
+  "profileAvatarCropError": "Şəkil kəsilərkən xəta baş verdi",
+  "profileAvatarImageOpenError": "Şəkil açıla bilmədi",
+  "profileAvatarImageOpenErrorDescription": "Başqa bir şəkil seçərək yenidən cəhd et.",
+
+  "profileEditSaveChanges": "Yadda saxla",
+  "commonCancel": "Ləğv et",
+  "commonConfirm": "Təsdiqlə",
+  "commonRetry": "Yenidən cəhd et",
+  "commonGoBack": "Geri qayıt",
+  "commonLogin": "Daxil ol",
+  "commonRegister": "Qeydiyyatdan keç",
+
+  "datePickerBirthDate": "Doğum tarixi",
+
+  "refreshRefreshing": "Yenilənir...",
+  "refreshUpdated": "Yeniləndi",
+
+  "rulerTapValueToEdit": "Dəyişmək üçün rəqəmə toxunun",
+  "rulerManualInput": "Rəqəmi əl ilə daxil et",
+
+  "errorPageNotFoundTitle": "Səhifə tapılmadı",
+  "errorPageNotFoundSubtitle": "Axtardığınız səhifə mövcud deyil və ya silinib.",
+  "errorPageNetworkTitle": "Bağlantı xətası",
+  "errorPageNetworkSubtitle": "İnternet bağlantınızı yoxlayın və yenidən cəhd edin.",
+  "errorPageServerTitle": "Server xətası",
+  "errorPageServerSubtitle": "Serverdə problem baş verdi. Bir az sonra yenidən cəhd edin.",
+  "errorPageUnknownTitle": "Xəta baş verdi",
+  "errorPageUnknownSubtitle": "Gözlənilməz bir xəta baş verdi. Yenidən cəhd edin.",
+  "activityPageTitle": "Aktivlik",
+  "activityRefreshHealth": "Sağlamlıq məlumatlarını yenilə",
+  "activityGoalUpdated": "Addım hədəfi yeniləndi",
+  "activityGoalUpdateFailed": "Hədəf yenilənmədi",
+  "activityTodayTitle": "Bugünkü aktivlik",
+  "activityTodaySteps": "Bugünkü addımlar",
+  "activityDailyGoal": "Gündəlik hədəf: {count} addım",
+  "@activityDailyGoal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityTrackSteps": "Gündəlik addımlarını izlə",
+  "activityStepUnit": "addım",
+  "activityActiveCalories": "Aktiv kalori",
+  "activityDistance": "Məsafə",
+  "activityCalorieUnit": "kcal",
+  "activityDistanceUnit": "km",
+  "activityEstimated": "Təxmini",
+  "activityDefaultWeightNote": "70 kq referans çəki əsasında",
+  "activityNoSteps": "Bu gün hələ addım qeydə alınmayıb.",
+  "activityLocalOnly": "Təxmini aktivlik bu cihazda göstərilir. Server tarixçəsinə yazılmayıb.",
+  "activityIncomplete": "Addımlar oxundu. Bəzi göstəricilər mövcud deyil.",
+  "activitySyncFailedLocal": "Aktivlik oxundu, amma serverə göndərilmədi.",
+  "activityChecking": "Sağlamlıq məlumatları yoxlanılır…",
+  "activityUnavailable": "Bu cihazda sağlamlıq xidməti əlçatan deyil.",
+  "activityReadError": "Məlumat oxunmadı. İcazələri yoxlayıb yenidən cəhd et.",
+  "activityConnectPrompt": "Addımlarını izləmək üçün sağlamlıq məlumatlarını əlaqələndir.",
+  "activityReconnect": "Yenidən qoş",
+  "activityConnect": "Qoş",
+  "activityRetry": "Yenilə",
+  "activityGoalOf": "{count} addım hədəfindən",
+  "@activityGoalOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityGoalUnavailable": "Hədəf yüklənməyib",
+  "activityGoalCompleted": "Gündəlik hədəfə çatdınız!",
+  "activityStepsRemaining": "{count} addım qalıb",
+  "@activityStepsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStartTracking": "Addımlarını izləməyə başla",
+  "activityConnectHealth": "Sağlamlıq məlumatlarını qoş",
+  "activityChangeGoal": "Gündəlik hədəfi dəyiş",
+  "activitySynced": "Aktivlik məlumatları sinxronlaşdırıldı.",
+  "activityPermissionRequired": "Sağlamlıq məlumatlarına giriş icazəsi lazımdır.",
+  "activityIncompleteNoSteps": "Sağlamlıq məlumatları natamamdır.",
+  "activitySyncFailed": "Sağlamlıq məlumatları oxunmadı və ya yenilənmədi.",
+  "activityHistoryTitle": "Addım statistikası",
+  "activityHistoryFailed": "Statistika yüklənmədi",
+  "activityTotalSteps": "Ümumi addımlar",
+  "activityDailyAverage": "Gündəlik orta",
+  "activityAverageNote": "Orta göstərici məlumat olan günlərə əsasən hesablanır.",
+  "activityHistoryLocalNote": "Bugünkü addımlar cihazdan göstərilir; server tarixçəsi fərqli ola bilər.",
+  "activityWeekly": "Həftəlik",
+  "activityMonthly": "Aylıq",
+  "activityGoalTitle": "Addım hədəfi",
+  "activityGoalPrompt": "Gündəlik neçə addım atmağı hədəfləyirsiniz?",
+  "activityGoalValidation": "1–999999 arası dəyər daxil edin",
+  "activityStepCount": "Addım sayı",
+  "activitySave": "Yadda saxla"
+}

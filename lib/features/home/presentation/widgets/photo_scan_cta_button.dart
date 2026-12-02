@@ -4,18 +4,23 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_text_styles.dart';
+import '../../../../core/l10n/localization_extension.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/asset_extension.dart';
 
 class PhotoScanCtaButton extends StatelessWidget {
-  final VoidCallback? onTap;
-
   const PhotoScanCtaButton({super.key, this.onTap});
+
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
+
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final isRussian = languageCode == 'ru';
+
     final cardHeight = screenHeight * 0.22;
 
     return GestureDetector(
@@ -49,13 +54,16 @@ class PhotoScanCtaButton extends StatelessWidget {
                 ),
               ),
             ),
+
             Positioned.fill(
               child: Row(
                 children: [
                   Expanded(
                     flex: 60,
                     child: Padding(
-                      padding: EdgeInsets.all(screenWidth * 0.05),
+                      padding: EdgeInsets.all(
+                        screenWidth * (isRussian ? 0.045 : 0.05),
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -66,30 +74,50 @@ class PhotoScanCtaButton extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  'Şəklini çək,\nkaloriləri öyrən',
+                                  context.l10n.homePhotoScanTitle,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
                                   style: AppTextStyles.h1.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    fontSize: screenWidth * 0.055,
-                                    height: 1.2,
+                                    fontSize:
+                                        screenWidth *
+                                        (isRussian ? 0.046 : 0.05),
+                                    height: isRussian ? 1.05 : 1.1,
                                   ),
                                 ),
-                                SizedBox(height: screenHeight * 0.008),
+
+                                SizedBox(
+                                  height:
+                                      screenHeight *
+                                      (isRussian ? 0.005 : 0.008),
+                                ),
+
                                 Text(
-                                  'Saniyələr içində \nkalorilərini öyrən',
+                                  context.l10n.homePhotoScanSubtitle,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: AppTextStyles.bodySmall.copyWith(
                                     color: Colors.grey.shade600,
-                                    fontSize: screenWidth * 0.032,
+                                    fontSize:
+                                        screenWidth *
+                                        (isRussian ? 0.029 : 0.034),
                                     fontWeight: FontWeight.w500,
+                                    height: 1.15,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          _ActionPillButton(screenWidth: screenWidth),
+
+                          _ActionPillButton(
+                            screenWidth: screenWidth,
+                            compact: isRussian,
+                          ),
                         ],
                       ),
                     ),
                   ),
+
                   const Expanded(flex: 40, child: SizedBox.shrink()),
                 ],
               ),
@@ -102,15 +130,17 @@ class PhotoScanCtaButton extends StatelessWidget {
 }
 
 class _ActionPillButton extends StatelessWidget {
+  const _ActionPillButton({required this.screenWidth, required this.compact});
+
   final double screenWidth;
-  const _ActionPillButton({required this.screenWidth});
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: screenWidth * 0.05,
-        vertical: screenWidth * 0.03,
+        horizontal: screenWidth * (compact ? 0.04 : 0.05),
+        vertical: screenWidth * (compact ? 0.025 : 0.03),
       ),
       decoration: BoxDecoration(
         color: AppColors.primary,
@@ -124,13 +154,22 @@ class _ActionPillButton extends StatelessWidget {
             height: screenWidth * 0.04,
             color: Colors.white,
           ),
+
           SizedBox(width: screenWidth * 0.02),
-          Text(
-            'Kameranı aç',
-            style: AppTextStyles.bodyMedium.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-              fontSize: screenWidth * 0.032,
+
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                context.l10n.homePhotoScanOpenCamera,
+                maxLines: 1,
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: screenWidth * 0.032,
+                ),
+              ),
             ),
           ),
         ],
