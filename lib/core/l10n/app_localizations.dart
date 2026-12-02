@@ -2493,7 +2493,7 @@ abstract class AppLocalizations {
   /// No description provided for @activityLocalOnly.
   ///
   /// In az, this message translates to:
-  /// **'Təxmini aktivlik bu cihazda göstərilir. Server tarixçəsinə yazılmayıb.'**
+  /// **'Aktivlik bu cihazda göstərilir. Serverlə sinxronlaşdırılmayıb.'**
   String get activityLocalOnly;
 
   /// No description provided for @activityIncomplete.
@@ -2679,7 +2679,7 @@ abstract class AppLocalizations {
   /// No description provided for @activityGoalValidation.
   ///
   /// In az, this message translates to:
-  /// **'1–999999 arası dəyər daxil edin'**
+  /// **'1 000–50 000 arası dəyər daxil edin'**
   String get activityGoalValidation;
 
   /// No description provided for @activityStepCount.

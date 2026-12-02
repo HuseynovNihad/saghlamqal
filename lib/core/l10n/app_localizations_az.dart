@@ -1319,7 +1319,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get activityLocalOnly =>
-      'Təxmini aktivlik bu cihazda göstərilir. Server tarixçəsinə yazılmayıb.';
+      'Aktivlik bu cihazda göstərilir. Serverlə sinxronlaşdırılmayıb.';
 
   @override
   String get activityIncomplete =>
@@ -1426,7 +1426,7 @@ class AppLocalizationsAz extends AppLocalizations {
       'Gündəlik neçə addım atmağı hədəfləyirsiniz?';
 
   @override
-  String get activityGoalValidation => '1–999999 arası dəyər daxil edin';
+  String get activityGoalValidation => '1 000–50 000 arası dəyər daxil edin';
 
   @override
   String get activityStepCount => 'Addım sayı';

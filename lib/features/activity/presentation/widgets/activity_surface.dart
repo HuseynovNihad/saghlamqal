@@ -16,7 +16,9 @@ class ActivitySurface extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColor.withValues(alpha: 0.65)),
+        border: Border.all(
+          color: AppColors.borderColor.withValues(alpha: 0.65),
+        ),
       ),
       child: child,
     );

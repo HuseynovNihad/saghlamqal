@@ -43,7 +43,6 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     ActivityStarted event,
     Emitter<ActivityState> emit,
   ) async {
-
     if (!state.hasTodayActivity) {
       emit(state.copyWith(connectionStatus: ActivityConnectionStatus.checking));
     }
@@ -69,27 +68,32 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     if (_todayLoading) return;
     _todayLoading = true;
     final revision = _syncRevision;
-    emit(state.copyWith(
-      todayStatus: ActivityLoadStatus.loading,
-      todayError: null,
-    ));
+    emit(
+      state.copyWith(todayStatus: ActivityLoadStatus.loading, todayError: null),
+    );
     try {
       final activity = await getTodayActivityUseCase();
       if (emit.isDone) return;
-      emit(state.copyWith(
-        todayStatus: ActivityLoadStatus.success,
-        todayActivity: revision != _syncRevision ||
-                state.currentTodayActivity?.isLocalOnly == true
-            ? state.currentTodayActivity
-            : activity,
-        todayError: null,
-      ));
+      emit(
+        state.copyWith(
+          todayStatus: ActivityLoadStatus.success,
+          todayActivity:
+              revision != _syncRevision ||
+                  _syncing ||
+                  state.currentTodayActivity?.isLocalOnly == true
+              ? state.currentTodayActivity
+              : activity,
+          todayError: null,
+        ),
+      );
     } catch (error) {
       if (emit.isDone) return;
-      emit(state.copyWith(
-        todayStatus: ActivityLoadStatus.failure,
-        todayError: error.toString(),
-      ));
+      emit(
+        state.copyWith(
+          todayStatus: ActivityLoadStatus.failure,
+          todayError: error.toString(),
+        ),
+      );
     } finally {
       _todayLoading = false;
     }
@@ -98,24 +102,27 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
   Future<void> _loadStepGoal(Emitter<ActivityState> emit) async {
     if (_goalLoading) return;
     _goalLoading = true;
-    emit(state.copyWith(
-      goalStatus: ActivityLoadStatus.loading,
-      goalError: null,
-    ));
+    emit(
+      state.copyWith(goalStatus: ActivityLoadStatus.loading, goalError: null),
+    );
     try {
       final goal = await getStepGoalUseCase();
       if (emit.isDone) return;
-      emit(state.copyWith(
-        goalStatus: ActivityLoadStatus.success,
-        stepGoal: goal,
-        goalError: null,
-      ));
+      emit(
+        state.copyWith(
+          goalStatus: ActivityLoadStatus.success,
+          stepGoal: goal,
+          goalError: null,
+        ),
+      );
     } catch (error) {
       if (emit.isDone) return;
-      emit(state.copyWith(
-        goalStatus: ActivityLoadStatus.failure,
-        goalError: error.toString(),
-      ));
+      emit(
+        state.copyWith(
+          goalStatus: ActivityLoadStatus.failure,
+          goalError: error.toString(),
+        ),
+      );
     } finally {
       _goalLoading = false;
     }
@@ -138,20 +145,23 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     }
     _syncing = true;
     ++_syncRevision;
-    emit(state.copyWith(
-      isSyncing: true,
-      syncStatus: null,
-      syncError: null,
-      connectionStatus: state.hasTodayActivity
-          ? ActivityConnectionStatus.connected
-          : ActivityConnectionStatus.checking,
-    ));
+    emit(
+      state.copyWith(
+        isSyncing: true,
+        syncStatus: null,
+        syncError: null,
+        connectionStatus: state.hasTodayActivity
+            ? ActivityConnectionStatus.connected
+            : ActivityConnectionStatus.checking,
+      ),
+    );
 
     try {
       final result = await activitySyncService.syncToday(
         requestPermission: requestPermission,
       );
       if (emit.isDone) return;
+      ++_syncRevision;
 
       final connected = result.snapshot != null || result.activity != null;
       final ActivityConnectionStatus connection;
@@ -162,43 +172,50 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
       } else if (result.status == ActivitySyncStatus.unavailable) {
         connection = ActivityConnectionStatus.unavailable;
       } else {
-
         connection = ActivityConnectionStatus.readError;
       }
 
-      emit(state.copyWith(
-        isSyncing: false,
-        connectionStatus: connection,
-        syncStatus: result.status,
-        syncError: result.error?.toString(),
-        healthSnapshot: result.snapshot,
-        todayStatus: result.snapshot != null || result.activity != null
-            ? ActivityLoadStatus.success
-            : state.todayStatus,
-        todayActivity: result.activity ??
-            (state.currentTodayActivity?.isLocalOnly == true
-                ? null
-                : state.currentTodayActivity),
-        todayError: result.snapshot != null || result.activity != null
-            ? null
-            : state.todayError,
-      ));
+      emit(
+        state.copyWith(
+          isSyncing: false,
+          connectionStatus: connection,
+          syncStatus: result.status,
+          syncError: result.error?.toString(),
+          healthSnapshot: result.snapshot,
+          todayStatus: result.snapshot != null || result.activity != null
+              ? ActivityLoadStatus.success
+              : state.todayStatus,
+          todayActivity:
+              result.activity ??
+              (state.currentTodayActivity?.isLocalOnly == true
+                  ? null
+                  : state.currentTodayActivity),
+          todayError: result.snapshot != null || result.activity != null
+              ? null
+              : state.todayError,
+        ),
+      );
 
-      debugPrint('[ActivityBloc] connection=$connection '
-          'sync=${result.status} local=${result.hasLocalActivity} '
-          'backend=${result.didSyncBackend}');
+      debugPrint(
+        '[ActivityBloc] connection=$connection '
+        'sync=${result.status} local=${result.hasLocalActivity} '
+        'backend=${result.didSyncBackend}',
+      );
     } catch (error) {
       if (emit.isDone) return;
-      emit(state.copyWith(
-        isSyncing: false,
-        connectionStatus: ActivityConnectionStatus.readError,
-        healthSnapshot: null,
-        todayActivity: state.currentTodayActivity?.isLocalOnly == true
-            ? null
-            : state.currentTodayActivity,
-        syncStatus: ActivitySyncStatus.failed,
-        syncError: error.toString(),
-      ));
+      ++_syncRevision;
+      emit(
+        state.copyWith(
+          isSyncing: false,
+          connectionStatus: ActivityConnectionStatus.readError,
+          healthSnapshot: null,
+          todayActivity: state.currentTodayActivity?.isLocalOnly == true
+              ? null
+              : state.currentTodayActivity,
+          syncStatus: ActivitySyncStatus.failed,
+          syncError: error.toString(),
+        ),
+      );
     } finally {
       _syncing = false;
       if (_pendingPermissionRequest) {
@@ -215,31 +232,38 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     Emitter<ActivityState> emit,
   ) async {
     final requestId = ++_historyRequestId;
-    emit(state.copyWith(
-      historyStatus: ActivityLoadStatus.loading,
-      historyError: null,
-      historyFrom: event.from,
-      historyTo: event.to,
-      history: const [],
-    ));
+    emit(
+      state.copyWith(
+        historyStatus: ActivityLoadStatus.loading,
+        historyError: null,
+        historyFrom: event.from,
+        historyTo: event.to,
+        history: const [],
+      ),
+    );
     try {
       final activities = await getActivityHistoryUseCase(
-        from: event.from, to: event.to,
+        from: event.from,
+        to: event.to,
       );
       if (emit.isDone || requestId != _historyRequestId) return;
       final sorted = List.of(activities)
         ..sort((a, b) => a.date.compareTo(b.date));
-      emit(state.copyWith(
-        historyStatus: ActivityLoadStatus.success,
-        history: List.unmodifiable(sorted),
-        historyError: null,
-      ));
+      emit(
+        state.copyWith(
+          historyStatus: ActivityLoadStatus.success,
+          history: List.unmodifiable(sorted),
+          historyError: null,
+        ),
+      );
     } catch (error) {
       if (emit.isDone || requestId != _historyRequestId) return;
-      emit(state.copyWith(
-        historyStatus: ActivityLoadStatus.failure,
-        historyError: error.toString(),
-      ));
+      emit(
+        state.copyWith(
+          historyStatus: ActivityLoadStatus.failure,
+          historyError: error.toString(),
+        ),
+      );
     }
   }
 
@@ -254,26 +278,32 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
   ) async {
     if (_goalUpdating) return;
     _goalUpdating = true;
-    emit(state.copyWith(
-      goalUpdateStatus: ActivityLoadStatus.loading,
-      goalUpdateError: null,
-    ));
+    emit(
+      state.copyWith(
+        goalUpdateStatus: ActivityLoadStatus.loading,
+        goalUpdateError: null,
+      ),
+    );
     try {
       final updated = await updateStepGoalUseCase(stepGoal: event.stepGoal);
       if (emit.isDone) return;
-      emit(state.copyWith(
-        goalUpdateStatus: ActivityLoadStatus.success,
-        goalStatus: ActivityLoadStatus.success,
-        stepGoal: updated,
-        goalUpdateError: null,
-        goalError: null,
-      ));
+      emit(
+        state.copyWith(
+          goalUpdateStatus: ActivityLoadStatus.success,
+          goalStatus: ActivityLoadStatus.success,
+          stepGoal: updated,
+          goalUpdateError: null,
+          goalError: null,
+        ),
+      );
     } catch (error) {
       if (emit.isDone) return;
-      emit(state.copyWith(
-        goalUpdateStatus: ActivityLoadStatus.failure,
-        goalUpdateError: error.toString(),
-      ));
+      emit(
+        state.copyWith(
+          goalUpdateStatus: ActivityLoadStatus.failure,
+          goalUpdateError: error.toString(),
+        ),
+      );
     } finally {
       _goalUpdating = false;
     }

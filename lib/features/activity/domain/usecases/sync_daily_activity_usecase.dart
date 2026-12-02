@@ -9,15 +9,19 @@ class SyncDailyActivityUseCase {
   Future<ActivityEntity> call({
     required DateTime date,
     required int steps,
-    required double distanceMeters,
-    required double activeCalories,
+    required double? distanceMeters,
+    required double? activeCalories,
     required String source,
+    bool? isDistanceEstimated,
+    bool? isCaloriesEstimated,
+    bool? calorieEstimateUsesDefaultWeight,
   }) {
     if (steps < 0) {
       throw ArgumentError.value(steps, 'steps', 'Steps cannot be negative');
     }
 
-    if (!distanceMeters.isFinite || distanceMeters < 0) {
+    if (distanceMeters != null &&
+        (!distanceMeters.isFinite || distanceMeters < 0)) {
       throw ArgumentError.value(
         distanceMeters,
         'distanceMeters',
@@ -25,7 +29,8 @@ class SyncDailyActivityUseCase {
       );
     }
 
-    if (!activeCalories.isFinite || activeCalories < 0) {
+    if (activeCalories != null &&
+        (!activeCalories.isFinite || activeCalories < 0)) {
       throw ArgumentError.value(
         activeCalories,
         'activeCalories',
@@ -33,12 +38,25 @@ class SyncDailyActivityUseCase {
       );
     }
 
-    if (source.trim().isEmpty) {
+    if (source != 'apple_health' && source != 'health_connect') {
       throw ArgumentError.value(
         source,
         'source',
-        'Activity source cannot be empty',
+        'Unsupported activity source',
       );
+    }
+
+    if (distanceMeters == null && isDistanceEstimated == true) {
+      throw ArgumentError('Estimated distance requires a distance value');
+    }
+
+    if (activeCalories == null && isCaloriesEstimated == true) {
+      throw ArgumentError('Estimated calories require a calorie value');
+    }
+
+    if (calorieEstimateUsesDefaultWeight == true &&
+        (activeCalories == null || isCaloriesEstimated != true)) {
+      throw ArgumentError('Default weight requires estimated calories');
     }
 
     return repository.syncDailyActivity(
@@ -47,6 +65,9 @@ class SyncDailyActivityUseCase {
       distanceMeters: distanceMeters,
       activeCalories: activeCalories,
       source: source,
+      isDistanceEstimated: isDistanceEstimated,
+      isCaloriesEstimated: isCaloriesEstimated,
+      calorieEstimateUsesDefaultWeight: calorieEstimateUsesDefaultWeight,
     );
   }
 }

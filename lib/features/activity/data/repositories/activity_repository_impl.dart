@@ -12,17 +12,16 @@ class ActivityRepositoryImpl implements ActivityRepository {
 
   const ActivityRepositoryImpl({required this.remoteDataSource});
 
-  // ======================================================
-  // SYNC DAILY ACTIVITY
-  // ======================================================
-
   @override
   Future<ActivityEntity> syncDailyActivity({
     required DateTime date,
     required int steps,
-    required double distanceMeters,
-    required double activeCalories,
+    required double? distanceMeters,
+    required double? activeCalories,
     required String source,
+    bool? isDistanceEstimated,
+    bool? isCaloriesEstimated,
+    bool? calorieEstimateUsesDefaultWeight,
   }) async {
     final request = ActivityDailyRequestModel(
       date: date,
@@ -30,6 +29,9 @@ class ActivityRepositoryImpl implements ActivityRepository {
       distanceMeters: distanceMeters,
       activeCalories: activeCalories,
       source: source,
+      isDistanceEstimated: isDistanceEstimated,
+      isCaloriesEstimated: isCaloriesEstimated,
+      calorieEstimateUsesDefaultWeight: calorieEstimateUsesDefaultWeight,
     );
 
     final response = await remoteDataSource.syncDailyActivity(request);
@@ -37,20 +39,12 @@ class ActivityRepositoryImpl implements ActivityRepository {
     return response.toEntity();
   }
 
-  // ======================================================
-  // GET TODAY ACTIVITY
-  // ======================================================
-
   @override
   Future<ActivityEntity?> getTodayActivity() async {
     final response = await remoteDataSource.getTodayActivity();
 
     return response?.toEntity();
   }
-
-  // ======================================================
-  // GET ACTIVITY HISTORY
-  // ======================================================
 
   @override
   Future<List<ActivityEntity>> getActivityHistory({
@@ -65,20 +59,12 @@ class ActivityRepositoryImpl implements ActivityRepository {
     return response.map((model) => model.toEntity()).toList();
   }
 
-  // ======================================================
-  // GET STEP GOAL
-  // ======================================================
-
   @override
   Future<StepGoalEntity> getStepGoal() async {
     final response = await remoteDataSource.getStepGoal();
 
     return response.toEntity();
   }
-
-  // ======================================================
-  // UPDATE STEP GOAL
-  // ======================================================
 
   @override
   Future<StepGoalEntity> updateStepGoal({required int stepGoal}) async {

@@ -51,9 +51,7 @@ class ActivityBarChart extends StatelessWidget {
           return SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: SizedBox(
-              width: monthly
-                  ? itemWidth * dates.length
-                  : constraints.maxWidth,
+              width: monthly ? itemWidth * dates.length : constraints.maxWidth,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: List.generate(dates.length, (index) {
@@ -61,8 +59,9 @@ class ActivityBarChart extends StatelessWidget {
                   final value = values[index];
                   final hasRecord = recorded?[index] ?? true;
                   final isToday = DateUtils.isSameDay(date, now);
-                  final isFuture = ActivityDateUtils.dateOnly(date)
-                      .isAfter(ActivityDateUtils.dateOnly(now));
+                  final isFuture = ActivityDateUtils.dateOnly(
+                    date,
+                  ).isAfter(ActivityDateUtils.dateOnly(now));
                   final label = monthly
                       ? '${date.day}'
                       : weekdayFormat.format(date);
@@ -72,8 +71,8 @@ class ActivityBarChart extends StatelessWidget {
                   final barColor = !hasRecord || isFuture
                       ? AppColors.borderColor
                       : isToday
-                          ? AppColors.primary
-                          : AppColors.primary.withValues(alpha: 0.30);
+                      ? AppColors.primary
+                      : AppColors.primary.withValues(alpha: 0.30);
 
                   return Tooltip(
                     key: ValueKey(ActivityDateUtils.key(date)),

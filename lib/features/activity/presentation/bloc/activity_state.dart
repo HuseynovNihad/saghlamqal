@@ -75,103 +75,69 @@ class ActivityState extends Equatable {
     return activity != null && _isToday(activity.date) ? activity : null;
   }
 
-  bool get hasTodayActivity =>
-      isHealthConnected &&
-      (todayHealthSnapshot != null || currentTodayActivity != null);
-
-  int get steps => !isHealthConnected
-      ? 0
-      : (todayHealthSnapshot?.steps ?? currentTodayActivity?.steps ?? 0);
-
-  double? get distanceMeters {
+  ActivityEntity? get displayedTodayActivity {
     if (!isHealthConnected) return null;
+
+    final remote = currentTodayActivity;
     final snapshot = todayHealthSnapshot;
-    return snapshot != null
-        ? snapshot.distanceMeters
-        : currentTodayActivity?.distanceMeters;
+    if (remote != null &&
+        !remote.isLocalOnly &&
+        (syncStatus == ActivitySyncStatus.success || isSyncing)) {
+      return remote;
+    }
+
+    if (snapshot == null || !snapshot.canSync) return remote;
+
+    return ActivityEntity(
+      id: 'local-${snapshot.source}-${snapshot.date.toIso8601String()}',
+      date: snapshot.date,
+      steps: snapshot.steps,
+      distanceMeters: snapshot.distanceMeters,
+      activeCalories: snapshot.activeCalories,
+      source: snapshot.source,
+      isDistanceEstimated: snapshot.hasDistance
+          ? snapshot.isDistanceEstimated
+          : null,
+      isCaloriesEstimated: snapshot.hasCalories
+          ? snapshot.isCaloriesEstimated
+          : null,
+      calorieEstimateUsesDefaultWeight: snapshot.hasEstimatedCalories
+          ? snapshot.calorieEstimateUsesDefaultWeight
+          : null,
+      isLocalOnly: true,
+    );
   }
 
-  double? get activeCalories {
-    if (!isHealthConnected) return null;
-    final snapshot = todayHealthSnapshot;
-    return snapshot != null
-        ? snapshot.activeCalories
-        : currentTodayActivity?.activeCalories;
-  }
+  bool get hasTodayActivity => displayedTodayActivity != null;
+
+  int get steps => displayedTodayActivity?.steps ?? 0;
+
+  double? get distanceMeters => displayedTodayActivity?.distanceMeters;
+  double? get activeCalories => displayedTodayActivity?.activeCalories;
 
   bool get hasActiveCalories => activeCalories != null;
   bool get hasDistance => distanceMeters != null;
 
-  bool? get isCaloriesEstimated {
-    if (!hasActiveCalories) return null;
-    final snapshot = todayHealthSnapshot;
-    return snapshot != null
-        ? snapshot.isCaloriesEstimated
-        : currentTodayActivity?.isCaloriesEstimated;
-  }
+  bool? get isCaloriesEstimated =>
+      hasActiveCalories ? displayedTodayActivity?.isCaloriesEstimated : null;
 
-  bool? get isDistanceEstimated {
-    if (!hasDistance) return null;
-    final snapshot = todayHealthSnapshot;
-    return snapshot != null
-        ? snapshot.isDistanceEstimated
-        : currentTodayActivity?.isDistanceEstimated;
-  }
+  bool? get isDistanceEstimated =>
+      hasDistance ? displayedTodayActivity?.isDistanceEstimated : null;
 
-  bool? get calorieEstimateUsesDefaultWeight {
-    if (isCaloriesEstimated != true) return null;
-    final snapshot = todayHealthSnapshot;
-    return snapshot != null
-        ? snapshot.calorieEstimateUsesDefaultWeight
-        : currentTodayActivity?.calorieEstimateUsesDefaultWeight;
-  }
+  bool? get calorieEstimateUsesDefaultWeight => isCaloriesEstimated == true
+      ? displayedTodayActivity?.calorieEstimateUsesDefaultWeight
+      : null;
 
-  bool get hasLocalActivity =>
-      isHealthConnected &&
-      (currentTodayActivity?.isLocalOnly == true ||
-          (todayHealthSnapshot != null &&
-              syncStatus != ActivitySyncStatus.success));
+  bool get hasLocalActivity => displayedTodayActivity?.isLocalOnly == true;
 
   List<ActivityEntity> get history {
-    final snapshot = todayHealthSnapshot;
+    final current = displayedTodayActivity;
     final from = historyFrom;
     final to = historyTo;
-    if (!isHealthConnected || snapshot == null || from == null || to == null) {
-      return _history;
-    }
+    if (current == null || from == null || to == null) return _history;
 
-    final day = _day(snapshot.date);
-    if (day.isBefore(_day(from)) || day.isAfter(_day(to))) {
-      return _history;
-    }
-
-    final distance = snapshot.distanceMeters;
-    final calories = snapshot.activeCalories;
-    if (distance == null || calories == null) return _history;
-
-    final remote = currentTodayActivity;
-    final synced =
-        syncStatus == ActivitySyncStatus.success &&
-        remote != null &&
-        !remote.isLocalOnly;
-    final current = ActivityEntity(
-      id: synced
-          ? remote.id
-          : 'local-${snapshot.source}-${snapshot.date.toIso8601String()}',
-      date: snapshot.date,
-      steps: snapshot.steps,
-      distanceMeters: distance,
-      activeCalories: calories,
-      source: snapshot.source,
-      lastSyncedAt: synced ? remote.lastSyncedAt : null,
-      createdAt: synced ? remote.createdAt : null,
-      updatedAt: synced ? remote.updatedAt : null,
-      isDistanceEstimated: snapshot.isDistanceEstimated,
-      isCaloriesEstimated: snapshot.isCaloriesEstimated,
-      calorieEstimateUsesDefaultWeight:
-          snapshot.calorieEstimateUsesDefaultWeight,
-      isLocalOnly: !synced,
-    );
+    final day = _day(current.date);
+    if (day.isBefore(_day(from)) || day.isAfter(_day(to))) return _history;
 
     final merged = _history.where((item) => _day(item.date) != day).toList()
       ..add(current)
@@ -180,11 +146,9 @@ class ActivityState extends Equatable {
   }
 
   int stepsForDate(DateTime date) {
-    final snapshot = todayHealthSnapshot;
-    if (isHealthConnected &&
-        snapshot != null &&
-        _day(snapshot.date) == _day(date)) {
-      return snapshot.steps;
+    final current = displayedTodayActivity;
+    if (current != null && _day(current.date) == _day(date)) {
+      return current.steps;
     }
     for (final item in _history) {
       if (_day(item.date) == _day(date)) return item.steps;

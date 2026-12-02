@@ -28,7 +28,8 @@ class _ActivityStepGoalDialogState extends State<ActivityStepGoalDialog> {
   void initState() {
     super.initState();
     _controller = TextEditingController(
-      text: '${widget.initialGoal > 0 ? widget.initialGoal : 10000}',
+      text:
+          '${widget.initialGoal >= 1000 && widget.initialGoal <= 50000 ? widget.initialGoal : 10000}',
     );
   }
 
@@ -40,7 +41,7 @@ class _ActivityStepGoalDialogState extends State<ActivityStepGoalDialog> {
 
   void _save() {
     final goal = int.tryParse(_controller.text.trim());
-    if (goal == null || goal < 1 || goal > 999999) {
+    if (goal == null || goal < 1000 || goal > 50000) {
       setState(() => _error = context.l10n.activityGoalValidation);
       return;
     }
@@ -64,10 +65,13 @@ class _ActivityStepGoalDialogState extends State<ActivityStepGoalDialog> {
           SizedBox(height: 18.h),
           TextField(
             controller: _controller,
+            onChanged: (_) {
+              if (_error != null) setState(() => _error = null);
+            },
             keyboardType: TextInputType.number,
             inputFormatters: [
               FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(6),
+              LengthLimitingTextInputFormatter(5),
             ],
             decoration: InputDecoration(
               labelText: context.l10n.activityStepCount,

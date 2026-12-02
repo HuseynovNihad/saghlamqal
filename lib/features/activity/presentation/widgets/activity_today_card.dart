@@ -131,14 +131,17 @@ class ActivityTodayCard extends StatelessWidget {
               SizedBox(height: 14.h),
               Text(context.l10n.activityNoSteps, style: AppTextStyles.caption),
             ],
-            if ((state.syncStatus == ActivitySyncStatus.incompleteData &&
-                    state.isCaloriesEstimated != true) ||
+            if (state.syncStatus == ActivitySyncStatus.incompleteData ||
                 state.syncStatus == ActivitySyncStatus.failed) ...[
               SizedBox(height: 14.h),
               Text(
                 state.syncStatus == ActivitySyncStatus.failed
-                    ? context.l10n.activitySyncFailedLocal
-                    : context.l10n.activityIncomplete,
+                    ? (state.hasLocalActivity
+                          ? context.l10n.activitySyncFailedLocal
+                          : context.l10n.activitySyncFailed)
+                    : (state.hasLocalActivity
+                          ? context.l10n.activityIncomplete
+                          : context.l10n.activityIncompleteNoSteps),
                 style: AppTextStyles.caption,
               ),
               TextButton(

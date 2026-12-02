@@ -19,13 +19,11 @@ class ActivityHealthSnapshot {
     this.calorieEstimateUsesDefaultWeight = false,
   });
 
-
   bool get hasDistance => distanceMeters != null;
 
   bool get hasCalories => activeCalories != null;
 
   bool get hasSteps => steps >= 0;
-
 
   bool get hasEstimatedDistance => hasDistance && isDistanceEstimated;
 
@@ -35,21 +33,16 @@ class ActivityHealthSnapshot {
 
   bool get hasMeasuredCalories => hasCalories && !isCaloriesEstimated;
 
-  bool get canSyncToBackend => canSync && !isCaloriesEstimated;
+  bool get canSyncToBackend => canSync;
 
   bool get canSync {
     final distance = distanceMeters;
     final calories = activeCalories;
 
-    return steps >= 0 &&
-        distance != null &&
-        distance.isFinite &&
-        distance >= 0 &&
-        calories != null &&
-        calories.isFinite &&
-        calories >= 0;
+    return hasSteps &&
+        (distance == null || (distance.isFinite && distance >= 0)) &&
+        (calories == null || (calories.isFinite && calories >= 0));
   }
-
 
   double? get distanceKm {
     final distance = distanceMeters;
@@ -61,7 +54,6 @@ class ActivityHealthSnapshot {
     return distance / 1000;
   }
 }
-
 
 abstract class ActivityHealthDataSource {
   Future<bool> isAvailable();

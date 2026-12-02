@@ -1321,7 +1321,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activityLocalOnly =>
-      'Tahmini aktivite yalnızca bu cihazda gösterilir. Sunucu geçmişine kaydedilmedi.';
+      'Aktivite bu cihazda gösteriliyor ve henüz eşitlenmedi.';
 
   @override
   String get activityIncomplete => 'Adımlar okundu. Bazı veriler mevcut değil.';
@@ -1425,7 +1425,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get activityGoalPrompt => 'Günde kaç adım atmayı hedefliyorsunuz?';
 
   @override
-  String get activityGoalValidation => '1–999999 arasında bir değer girin';
+  String get activityGoalValidation =>
+      '1.000 ile 50.000 arasında bir değer girin';
 
   @override
   String get activityStepCount => 'Adım sayısı';

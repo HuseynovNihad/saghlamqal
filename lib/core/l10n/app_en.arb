@@ -548,5 +548,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "activityGoalValidation": "Enter a value between 1,000 and 50,000",
+  "activityLocalOnly": "Activity is displayed on this device and has not been synced."
 }

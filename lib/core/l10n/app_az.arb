@@ -676,5 +676,7 @@
   "activityGoalPrompt": "Gündəlik neçə addım atmağı hədəfləyirsiniz?",
   "activityGoalValidation": "1–999999 arası dəyər daxil edin",
   "activityStepCount": "Addım sayı",
-  "activitySave": "Yadda saxla"
+  "activitySave": "Yadda saxla",
+  "activityGoalValidation": "1 000–50 000 arası dəyər daxil edin",
+  "activityLocalOnly": "Aktivlik bu cihazda göstərilir. Serverlə sinxronlaşdırılmayıb."
 }

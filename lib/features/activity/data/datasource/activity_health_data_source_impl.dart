@@ -12,7 +12,8 @@ class ActivityHealthDataSourceImpl implements ActivityHealthDataSource {
     required ActivityStorage activityStorage,
     Health? health,
     Future<double?> Function()? weightKgProvider,
-    ActivityCalorieEstimator calorieEstimator = const ActivityCalorieEstimator(),
+    ActivityCalorieEstimator calorieEstimator =
+        const ActivityCalorieEstimator(),
   }) : _activityStorage = activityStorage,
        _health = health ?? Health(),
        _weightKgProvider = weightKgProvider,
@@ -269,8 +270,12 @@ class ActivityHealthDataSourceImpl implements ActivityHealthDataSource {
 
       debugPrint('[ActivityHealth] Health calories: $healthCalories');
       debugPrint('[ActivityHealth] Calories: ${snapshot.activeCalories}');
-      debugPrint('[ActivityHealth] Calories estimated: ${snapshot.isCaloriesEstimated}');
-      debugPrint('[ActivityHealth] Default weight used: ${snapshot.calorieEstimateUsesDefaultWeight}');
+      debugPrint(
+        '[ActivityHealth] Calories estimated: ${snapshot.isCaloriesEstimated}',
+      );
+      debugPrint(
+        '[ActivityHealth] Default weight used: ${snapshot.calorieEstimateUsesDefaultWeight}',
+      );
 
       debugPrint('[ActivityHealth] Source: ${snapshot.source}');
 
@@ -286,7 +291,9 @@ class ActivityHealthDataSourceImpl implements ActivityHealthDataSource {
     try {
       return await _weightKgProvider?.call();
     } catch (error) {
-      if (kDebugMode) debugPrint('[ActivityHealth] Profile weight unavailable: $error');
+      if (kDebugMode) {
+        debugPrint('[ActivityHealth] Profile weight unavailable: $error');
+      }
       return null;
     }
   }
@@ -370,7 +377,9 @@ class ActivityHealthDataSourceImpl implements ActivityHealthDataSource {
           final numeric = value.numericValue.toDouble();
           if (!numeric.isFinite || numeric < 0) continue;
           if (numeric > 0) {
-            debugPrint('[ActivityHealth] Zero aggregate conflicts with raw records: $type');
+            debugPrint(
+              '[ActivityHealth] Zero aggregate conflicts with raw records: $type',
+            );
             return null;
           }
           hasZero = true;

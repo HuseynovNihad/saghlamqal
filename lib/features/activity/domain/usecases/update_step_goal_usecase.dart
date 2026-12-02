@@ -7,11 +7,11 @@ class UpdateStepGoalUseCase {
   const UpdateStepGoalUseCase(this.repository);
 
   Future<StepGoalEntity> call({required int stepGoal}) {
-    if (stepGoal <= 0) {
+    if (stepGoal < 1000 || stepGoal > 50000) {
       throw ArgumentError.value(
         stepGoal,
         'stepGoal',
-        'Step goal must be greater than zero',
+        'Step goal must be between 1000 and 50000',
       );
     }
 

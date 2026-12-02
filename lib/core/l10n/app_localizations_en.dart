@@ -1338,7 +1338,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityLocalOnly =>
-      'Estimated activity is shown on this device only. It has not been saved to server history.';
+      'Activity is displayed on this device and has not been synced.';
 
   @override
   String get activityIncomplete =>
@@ -1444,7 +1444,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityGoalPrompt => 'How many steps do you aim for each day?';
 
   @override
-  String get activityGoalValidation => 'Enter a value from 1 to 999999';
+  String get activityGoalValidation => 'Enter a value between 1,000 and 50,000';
 
   @override
   String get activityStepCount => 'Step count';

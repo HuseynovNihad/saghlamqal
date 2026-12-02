@@ -60,8 +60,9 @@ class _ActivityPageState extends State<ActivityPage> {
 
   void _changeDate(int direction) {
     if (direction > 0 &&
-        !ActivityDateUtils.canGoForward(_selectedDate, _period))
+        !ActivityDateUtils.canGoForward(_selectedDate, _period)) {
       return;
+    }
     setState(() {
       _selectedDate = ActivityDateUtils.shiftPeriod(
         _selectedDate,
@@ -90,7 +91,6 @@ class _ActivityPageState extends State<ActivityPage> {
     _loadHistory();
     try {
       await done.future.timeout(const Duration(seconds: 35));
-    } on TimeoutException {
     } finally {
       await subscription.cancel();
     }

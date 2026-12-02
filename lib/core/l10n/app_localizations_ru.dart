@@ -1343,7 +1343,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get activityLocalOnly =>
-      'Расчётная активность отображается только на этом устройстве и не сохранена на сервере.';
+      'Активность отображается на устройстве и не синхронизирована.';
 
   @override
   String get activityIncomplete =>
@@ -1447,7 +1447,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get activityGoalPrompt => 'Сколько шагов вы хотите проходить в день?';
 
   @override
-  String get activityGoalValidation => 'Введите число от 1 до 999999';
+  String get activityGoalValidation => 'Введите число от 1 000 до 50 000';
 
   @override
   String get activityStepCount => 'Количество шагов';

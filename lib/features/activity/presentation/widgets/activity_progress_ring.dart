@@ -5,7 +5,12 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_text_styles.dart';
 
 class ActivityProgressRing extends StatelessWidget {
-  const ActivityProgressRing({super.key, required this.progress, required this.label, this.size = 104});
+  const ActivityProgressRing({
+    super.key,
+    required this.progress,
+    required this.label,
+    this.size = 104,
+  });
   final double progress;
   final String label;
   final double size;
@@ -13,10 +18,13 @@ class ActivityProgressRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: size.w, height: size.w,
+      width: size.w,
+      height: size.w,
       child: CustomPaint(
         painter: _ActivityRingPainter(progress: progress),
-        child: Center(child: Text(label, style: AppTextStyles.h2.copyWith(fontSize: 20.sp))),
+        child: Center(
+          child: Text(label, style: AppTextStyles.h2.copyWith(fontSize: 20.sp)),
+        ),
       ),
     );
   }
@@ -41,11 +49,17 @@ class _ActivityRingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     canvas.drawCircle(center, radius, background);
     if (progress > 0) {
-      canvas.drawArc(Rect.fromCircle(center: center, radius: radius),
-        -math.pi / 2, 2 * math.pi * progress.clamp(0.0, 1.0), false, foreground);
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: radius),
+        -math.pi / 2,
+        2 * math.pi * progress.clamp(0.0, 1.0),
+        false,
+        foreground,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(covariant _ActivityRingPainter oldDelegate) => oldDelegate.progress != progress;
+  bool shouldRepaint(covariant _ActivityRingPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }
