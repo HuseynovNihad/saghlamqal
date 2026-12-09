@@ -6,16 +6,21 @@ import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/l10n/localization_extension.dart';
 import '../../../../core/utils/radius_extension.dart';
 import '../../../../core/utils/sized_box_extension.dart';
-import '../../domain/entities/meal_of_the_day_entity.dart';
+import '../../domain/entities/meal_entity.dart';
 import '../widgets/circle_button.dart';
 import '../widgets/recipe_divider.dart';
 import '../widgets/section_title.dart';
 import '../widgets/stats_row.dart';
 
 class RecipePage extends StatelessWidget {
-  final MealOfTheDayEntity meal;
+  final MealEntity meal;
+  final bool isMealOfTheDay;
 
-  const RecipePage({super.key, required this.meal});
+  const RecipePage({
+    super.key,
+    required this.meal,
+    this.isMealOfTheDay = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +87,8 @@ class RecipePage extends StatelessWidget {
         background: Stack(
           fit: StackFit.expand,
           children: [
-            Image.network(meal.imageUrl, fit: BoxFit.cover),
+            _buildMealImage(),
+
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -99,12 +105,51 @@ class RecipePage extends StatelessWidget {
     );
   }
 
+  Widget _buildMealImage() {
+    if (meal.imageUrl.trim().isEmpty) {
+      return _buildImagePlaceholder();
+    }
+
+    return Image.network(
+      meal.imageUrl,
+      fit: BoxFit.cover,
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) {
+          return child;
+        }
+
+        return _buildImagePlaceholder();
+      },
+      errorBuilder: (context, error, stackTrace) {
+        return _buildImagePlaceholder();
+      },
+    );
+  }
+
+  Widget _buildImagePlaceholder() {
+    return Container(
+      color: Colors.grey.shade100,
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.restaurant_rounded,
+        size: 48,
+        color: Colors.grey.shade400,
+      ),
+    );
+  }
+
   Widget _buildHeader(BuildContext context) {
+    final tag = isMealOfTheDay
+        ? context.l10n.homeMealOfTheDayUpper
+        : meal.tag.trim().isNotEmpty
+        ? meal.tag.toUpperCase()
+        : context.l10n.homeHealthyMeals;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          context.l10n.homeMealOfTheDayUpper,
+          tag,
           style: AppTextStyles.bodySmall.copyWith(
             color: AppColors.primary,
             fontWeight: FontWeight.w600,
@@ -181,6 +226,10 @@ class RecipePage extends StatelessWidget {
   }
 
   Widget _buildIngredients(BuildContext context) {
+    if (meal.ingredients.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -200,7 +249,6 @@ class RecipePage extends StatelessWidget {
           child: Column(
             children: List.generate(meal.ingredients.length, (i) {
               final ingredient = meal.ingredients[i];
-
               final isEven = i % 2 == 0;
 
               return Container(
@@ -232,25 +280,30 @@ class RecipePage extends StatelessWidget {
                       ),
                     ),
 
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade100,
-                        border: Border.all(
-                          color: AppColors.borderColor,
-                          width: 0.5,
+                    const SizedBox(width: 8),
+
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 3,
                         ),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        ingredient.amount,
-                        style: AppTextStyles.caption.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.grey.shade700,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade100,
+                          border: Border.all(
+                            color: AppColors.borderColor,
+                            width: 0.5,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          ingredient.amount,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.caption.copyWith(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.grey.shade700,
+                          ),
                         ),
                       ),
                     ),
@@ -265,6 +318,10 @@ class RecipePage extends StatelessWidget {
   }
 
   Widget _buildSteps(BuildContext context) {
+    if (meal.steps.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

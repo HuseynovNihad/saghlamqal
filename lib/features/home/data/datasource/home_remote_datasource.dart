@@ -1,10 +1,7 @@
-import 'dart:developer';
-
 import '../../../../core/network/endpoints.dart';
 import '../../../../core/network/network_manager.dart';
 import '../models/daily_goal_model.dart';
 import '../models/hydration_model.dart';
-import '../models/meal_of_the_day_model.dart';
 import '../models/recent_product_model.dart';
 
 abstract class HomeRemoteDataSource {
@@ -12,7 +9,6 @@ abstract class HomeRemoteDataSource {
   Future<HydrationModel> getHydration();
   Future<HydrationModel> addWater(double amount);
   Future<List<RecentProductModel>> getRecentProducts();
-  Future<MealOfTheDayModel> getMealOfTheDay();
 }
 
 class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
@@ -25,6 +21,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
     final response = await _networkManager.get<Map<String, dynamic>>(
       Endpoints.getNutrition,
     );
+
     return DailyGoalModel.fromJson(response.data!);
   }
 
@@ -33,6 +30,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
     final response = await _networkManager.get<Map<String, dynamic>>(
       Endpoints.getHydration,
     );
+
     return HydrationModel.fromJson(response.data!);
   }
 
@@ -42,6 +40,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
       Endpoints.addWaterLog,
       data: {'amount': amount},
     );
+
     return HydrationModel.fromJson(response.data!);
   }
 
@@ -50,19 +49,9 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
     final response = await _networkManager.get<List<dynamic>>(
       Endpoints.getScanHistory,
     );
-    return (response.data!)
+
+    return response.data!
         .map((e) => RecentProductModel.fromJson(e as Map<String, dynamic>))
         .toList();
-  }
-
-  @override
-  Future<MealOfTheDayModel> getMealOfTheDay() async {
-    final response = await _networkManager.get<Map<String, dynamic>>(
-      Endpoints.getMealOfTheDay,
-    );
-
-    final model = MealOfTheDayModel.fromJson(response.data!);
-
-    return model;
   }
 }

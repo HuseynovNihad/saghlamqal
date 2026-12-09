@@ -27,7 +27,7 @@ class CustomCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: 16.br,
-          border: Colors.grey.withOpacity(0.2).all(width: 1.0),
+          border: Colors.grey.withValues(alpha: 0.2).all(width: 1.0),
         ),
         child: child,
       ),

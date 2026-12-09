@@ -678,5 +678,13 @@
   "activityStepCount": "Addım sayı",
   "activitySave": "Yadda saxla",
   "activityGoalValidation": "1 000–50 000 arası dəyər daxil edin",
-  "activityLocalOnly": "Aktivlik bu cihazda göstərilir. Serverlə sinxronlaşdırılmayıb."
+  "activityLocalOnly": "Aktivlik bu cihazda göstərilir. Serverlə sinxronlaşdırılmayıb.",
+  "homeHealthyMeals": "Sağlam yeməklər",
+  "allMealsTitle": "Bütün yeməklər",
+  "allMealsSearchHint": "Yemək axtar...",
+  "allMealsSubtitle": "Sağlam və dadlı reseptlər",
+  "allMealsLoadError": "Yeməkləri yükləmək mümkün olmadı.",
+  "allMealsEmpty": "Hələ heç bir yemək əlavə edilməyib.",
+  "allMealsNoResults": "Axtarışınıza uyğun yemək tapılmadı.",
+  "allMealsRetry": "Yenidən cəhd et"
 }

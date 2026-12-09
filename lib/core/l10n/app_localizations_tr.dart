@@ -1433,4 +1433,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activitySave => 'Kaydet';
+
+  @override
+  String get homeHealthyMeals => 'Sağlıklı yemekler';
+
+  @override
+  String get allMealsTitle => 'Tüm yemekler';
+
+  @override
+  String get allMealsSearchHint => 'Yemek ara...';
+
+  @override
+  String get allMealsSubtitle => 'Sağlıklı ve lezzetli tarifler';
+
+  @override
+  String get allMealsLoadError => 'Yemekler yüklenemedi.';
+
+  @override
+  String get allMealsEmpty => 'Henüz yemek eklenmedi.';
+
+  @override
+  String get allMealsNoResults => 'Aramanıza uygun yemek bulunamadı.';
+
+  @override
+  String get allMealsRetry => 'Tekrar dene';
 }

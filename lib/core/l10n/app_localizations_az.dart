@@ -1433,4 +1433,28 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get activitySave => 'Yadda saxla';
+
+  @override
+  String get homeHealthyMeals => 'Sağlam yeməklər';
+
+  @override
+  String get allMealsTitle => 'Bütün yeməklər';
+
+  @override
+  String get allMealsSearchHint => 'Yemək axtar...';
+
+  @override
+  String get allMealsSubtitle => 'Sağlam və dadlı reseptlər';
+
+  @override
+  String get allMealsLoadError => 'Yeməkləri yükləmək mümkün olmadı.';
+
+  @override
+  String get allMealsEmpty => 'Hələ heç bir yemək əlavə edilməyib.';
+
+  @override
+  String get allMealsNoResults => 'Axtarışınıza uyğun yemək tapılmadı.';
+
+  @override
+  String get allMealsRetry => 'Yenidən cəhd et';
 }

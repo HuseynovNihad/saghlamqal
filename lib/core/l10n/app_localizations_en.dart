@@ -1451,4 +1451,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activitySave => 'Save';
+
+  @override
+  String get homeHealthyMeals => 'Healthy meals';
+
+  @override
+  String get allMealsTitle => 'All meals';
+
+  @override
+  String get allMealsSearchHint => 'Search meals...';
+
+  @override
+  String get allMealsSubtitle => 'Healthy and delicious recipes';
+
+  @override
+  String get allMealsLoadError => 'Unable to load meals.';
+
+  @override
+  String get allMealsEmpty => 'No meals have been added yet.';
+
+  @override
+  String get allMealsNoResults => 'No meals match your search.';
+
+  @override
+  String get allMealsRetry => 'Try again';
 }

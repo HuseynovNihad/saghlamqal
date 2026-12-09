@@ -1,12 +1,12 @@
-import '../../domain/entities/meal_of_the_day_entity.dart';
-import '../models/meal_of_the_day_model.dart';
+import '../../domain/entities/meal_entity.dart';
+import '../models/meal_model.dart';
 import 'ingredient_mapper.dart';
 
-class MealOfTheDayMapper {
-  const MealOfTheDayMapper._();
+class MealMapper {
+  const MealMapper._();
 
-  static MealOfTheDayEntity toEntity(MealOfTheDayModel model) {
-    return MealOfTheDayEntity(
+  static MealEntity toEntity(MealModel model) {
+    return MealEntity(
       id: model.id ?? 0,
       tag: model.tag ?? '',
       title: model.title ?? '',
@@ -24,8 +24,8 @@ class MealOfTheDayMapper {
     );
   }
 
-  static MealOfTheDayModel toModel(MealOfTheDayEntity entity) {
-    return MealOfTheDayModel(
+  static MealModel toModel(MealEntity entity) {
+    return MealModel(
       id: entity.id,
       tag: entity.tag,
       title: entity.title,

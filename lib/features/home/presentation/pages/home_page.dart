@@ -6,11 +6,13 @@ import 'package:go_router/go_router.dart';
 // CORE
 // ======================================================
 
+import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/l10n/localization_extension.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/router/recipe_route_extra.dart';
 import '../../../../core/utils/sized_box_extension.dart';
 
 // ======================================================
@@ -30,6 +32,13 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 
 // ======================================================
+// MEAL
+// ======================================================
+
+import '../../../meal/presentation/bloc/meal_of_the_day/meal_of_the_day_bloc.dart';
+import '../../../meal/presentation/widgets/meal_of_the_day_card.dart';
+
+// ======================================================
 // WATER REMINDER
 // ======================================================
 
@@ -43,7 +52,6 @@ import '../bloc/home_bloc.dart';
 import '../widgets/daily_goal_card.dart';
 import '../widgets/guest_preview_section.dart';
 import '../widgets/hydration_card.dart';
-import '../widgets/meal_of_the_day_card.dart';
 import '../widgets/photo_scan_cta_button.dart';
 import '../widgets/recent_products_section.dart';
 
@@ -67,6 +75,14 @@ class HomePage extends StatelessWidget {
         // ACTIVITY BLOC
         // ==================================================
         BlocProvider<ActivityBloc>(create: (_) => sl<ActivityBloc>()),
+
+        // ==================================================
+        // MEAL OF THE DAY BLOC
+        // ==================================================
+        BlocProvider<MealOfTheDayBloc>(
+          create: (_) =>
+              sl<MealOfTheDayBloc>()..add(const MealOfTheDayRequested()),
+        ),
       ],
       child: const _HomeView(),
     );
@@ -124,13 +140,11 @@ class _HomeViewState extends State<_HomeView> {
 
   void _onAuthChanged(BuildContext context, AuthState authState) {
     if (authState is AuthAuthenticated) {
-      // Refresh home data
-
       context.read<HomeBloc>().add(const HomeStarted());
 
-      // Refresh activity data
-
       _loadActivity();
+
+      context.read<MealOfTheDayBloc>().add(const MealOfTheDayRequested());
     }
   }
 
@@ -149,6 +163,14 @@ class _HomeViewState extends State<_HomeView> {
         ),
       ),
     );
+  }
+
+  // ======================================================
+  // OPEN ALL MEALS PAGE
+  // ======================================================
+
+  void _openAllMealsPage() {
+    context.push(AppRoutes.allMeals);
   }
 
   // ======================================================
@@ -256,9 +278,26 @@ class _HomeViewState extends State<_HomeView> {
                       16.hs,
 
                       // ==================================
+                      // HEALTHY MEALS SECTION
+                      // ==================================
+                      _MealsSectionHeader(onTap: _openAllMealsPage),
+
+                      4.hs,
+
+                      // ==================================
                       // MEAL OF THE DAY
                       // ==================================
-                      MealOfTheDayCard(state: homeState),
+                      MealOfTheDayCard(
+                        onRecipePressed: (meal) {
+                          context.push(
+                            AppRoutes.recipe,
+                            extra: RecipeRouteExtra(
+                              meal: meal,
+                              isMealOfTheDay: true,
+                            ),
+                          );
+                        },
+                      ),
                     ],
                   ),
                 );
@@ -332,6 +371,62 @@ class _Header extends StatelessWidget {
         Text(
           context.l10n.homeTodayStoryReady,
           style: AppTextStyles.bodySmall.copyWith(color: Colors.grey.shade600),
+        ),
+      ],
+    );
+  }
+}
+
+// ======================================================
+// MEALS SECTION HEADER
+// ======================================================
+
+class _MealsSectionHeader extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _MealsSectionHeader({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            context.l10n.homeHealthyMeals,
+            style: AppTextStyles.bodyMedium.copyWith(
+              fontWeight: FontWeight.w600,
+              fontSize: 16,
+            ),
+          ),
+        ),
+
+        TextButton(
+          onPressed: onTap,
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.primary,
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                context.l10n.allMealsTitle,
+                style: AppTextStyles.bodySmall.copyWith(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+
+              4.ws,
+
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 12,
+                color: AppColors.primary,
+              ),
+            ],
+          ),
         ),
       ],
     );

@@ -82,7 +82,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           style: widget.enabled
               ? AppTextStyles.bodyMedium
               : AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.bodyText.withOpacity(0.6),
+                  color: AppColors.bodyText.withValues(alpha: 0.6),
                 ),
           inputFormatters: widget.inputFormatters,
           maxLines: widget.maxLines,

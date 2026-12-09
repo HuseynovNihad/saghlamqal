@@ -1454,4 +1454,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get activitySave => 'Сохранить';
+
+  @override
+  String get homeHealthyMeals => 'Полезные блюда';
+
+  @override
+  String get allMealsTitle => 'Все блюда';
+
+  @override
+  String get allMealsSearchHint => 'Поиск блюд...';
+
+  @override
+  String get allMealsSubtitle => 'Полезные и вкусные рецепты';
+
+  @override
+  String get allMealsLoadError => 'Не удалось загрузить блюда.';
+
+  @override
+  String get allMealsEmpty => 'Блюда пока не добавлены.';
+
+  @override
+  String get allMealsNoResults => 'По вашему запросу ничего не найдено.';
+
+  @override
+  String get allMealsRetry => 'Повторить';
 }

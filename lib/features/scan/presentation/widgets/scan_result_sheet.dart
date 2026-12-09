@@ -249,7 +249,7 @@ class _NotFoundView extends StatelessWidget {
           width: 64,
           height: 64,
           decoration: BoxDecoration(
-            color: Colors.orange.withOpacity(0.1),
+            color: Colors.orange.withValues(alpha: 0.1),
             shape: BoxShape.circle,
           ),
           child: const Icon(
@@ -292,7 +292,7 @@ class _ErrorView extends StatelessWidget {
           width: 64,
           height: 64,
           decoration: BoxDecoration(
-            color: Colors.red.withOpacity(0.1),
+            color: Colors.red.withValues(alpha: 0.1),
             shape: BoxShape.circle,
           ),
           child: const Icon(

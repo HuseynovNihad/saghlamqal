@@ -1,6 +1,6 @@
 import 'ingredient_model.dart';
 
-class MealOfTheDayModel {
+class MealModel {
   final int? id;
   final String? tag;
   final String? title;
@@ -15,7 +15,7 @@ class MealOfTheDayModel {
   final List<String>? steps;
   final int? servings;
 
-  const MealOfTheDayModel({
+  const MealModel({
     this.id,
     this.tag,
     this.title,
@@ -31,12 +31,12 @@ class MealOfTheDayModel {
     this.servings,
   });
 
-  factory MealOfTheDayModel.fromJson(Map<String, dynamic>? json) {
+  factory MealModel.fromJson(Map<String, dynamic>? json) {
     if (json == null) {
-      return const MealOfTheDayModel();
+      return const MealModel();
     }
 
-    return MealOfTheDayModel(
+    return MealModel(
       id: json['id'] as int?,
       tag: json['tag'] as String?,
       title: json['title'] as String?,
@@ -47,10 +47,12 @@ class MealOfTheDayModel {
       protein: json['protein'] as int?,
       carbs: json['carbs'] as int?,
       fat: json['fat'] as int?,
-      ingredients: (json['ingredients'] as List?)
+      ingredients: (json['ingredients'] as List<dynamic>?)
           ?.map((e) => IngredientModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      steps: (json['steps'] as List?)?.map((e) => e.toString()).toList(),
+      steps: (json['steps'] as List<dynamic>?)
+          ?.map((e) => e.toString())
+          .toList(),
       servings: json['servings'] as int?,
     );
   }
