@@ -1338,7 +1338,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityLocalOnly =>
-      'Estimated activity is shown on this device only. It has not been saved to server history.';
+      'Activity is displayed on this device and has not been synced.';
 
   @override
   String get activityIncomplete =>
@@ -1444,11 +1444,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityGoalPrompt => 'How many steps do you aim for each day?';
 
   @override
-  String get activityGoalValidation => 'Enter a value from 1 to 999999';
+  String get activityGoalValidation => 'Enter a value between 1,000 and 50,000';
 
   @override
   String get activityStepCount => 'Step count';
 
   @override
   String get activitySave => 'Save';
+
+  @override
+  String get homeHealthyMeals => 'Healthy meals';
+
+  @override
+  String get allMealsTitle => 'All meals';
+
+  @override
+  String get allMealsSearchHint => 'Search meals...';
+
+  @override
+  String get allMealsSubtitle => 'Healthy and delicious recipes';
+
+  @override
+  String get allMealsLoadError => 'Unable to load meals.';
+
+  @override
+  String get allMealsEmpty => 'No meals have been added yet.';
+
+  @override
+  String get allMealsNoResults => 'No meals match your search.';
+
+  @override
+  String get allMealsRetry => 'Try again';
 }

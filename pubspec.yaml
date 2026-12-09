@@ -2,7 +2,7 @@ name: kalori_tracker
 description: "A new Flutter project."
 publish_to: "none"
 
-version: 1.0.0+10
+version: 1.1.0+11
 
 environment:
   sdk: ^3.8.1
@@ -38,6 +38,8 @@ dependencies:
   health: ^13.3.2
   image_picker: ^1.2.3
   crop_your_image: ^2.0.0
+  bloc: ^9.2.2
+  timezone: ^0.10.1
 
 dev_dependencies:
   flutter_test:

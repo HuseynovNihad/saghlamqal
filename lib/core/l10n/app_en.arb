@@ -548,5 +548,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "activityGoalValidation": "Enter a value between 1,000 and 50,000",
+  "activityLocalOnly": "Activity is displayed on this device and has not been synced.",
+  "homeHealthyMeals": "Healthy meals",
+  "allMealsTitle": "All meals",
+  "allMealsSearchHint": "Search meals...",
+  "allMealsSubtitle": "Healthy and delicious recipes",
+  "allMealsLoadError": "Unable to load meals.",
+  "allMealsEmpty": "No meals have been added yet.",
+  "allMealsNoResults": "No meals match your search.",
+  "allMealsRetry": "Try again"
 }

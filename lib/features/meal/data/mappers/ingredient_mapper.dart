@@ -5,7 +5,7 @@ class IngredientMapper {
   const IngredientMapper._();
 
   static IngredientEntity toEntity(IngredientModel model) {
-    return IngredientEntity(name: model.name, amount: model.amount);
+    return IngredientEntity(name: model.name ?? '', amount: model.amount ?? '');
   }
 
   static IngredientModel toModel(IngredientEntity entity) {

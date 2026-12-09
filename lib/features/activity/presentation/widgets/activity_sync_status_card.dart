@@ -22,20 +22,18 @@ class ActivitySyncStatusCard extends StatelessWidget {
     final status = state.syncStatus;
     if (status == null) return const SizedBox.shrink();
 
-    final hasSteps = state.isHealthConnected && state.hasTodayActivity;
+    final hasLocalActivity = state.hasLocalActivity;
     final message = switch (status) {
       ActivitySyncStatus.success => context.l10n.activitySynced,
       ActivitySyncStatus.permissionRequired =>
         context.l10n.activityPermissionRequired,
       ActivitySyncStatus.unavailable => context.l10n.activityUnavailable,
       ActivitySyncStatus.incompleteData =>
-        hasSteps
-            ? (state.isCaloriesEstimated == true
-                  ? context.l10n.activityLocalOnly
-                  : context.l10n.activityIncomplete)
+        hasLocalActivity
+            ? context.l10n.activityIncomplete
             : context.l10n.activityIncompleteNoSteps,
       ActivitySyncStatus.failed =>
-        hasSteps
+        hasLocalActivity
             ? context.l10n.activitySyncFailedLocal
             : context.l10n.activitySyncFailed,
     };

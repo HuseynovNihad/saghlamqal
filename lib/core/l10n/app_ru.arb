@@ -548,5 +548,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "activityGoalValidation": "Введите число от 1 000 до 50 000",
+  "activityLocalOnly": "Активность отображается на устройстве и не синхронизирована.",
+  "homeHealthyMeals": "Полезные блюда",
+  "allMealsTitle": "Все блюда",
+  "allMealsSearchHint": "Поиск блюд...",
+  "allMealsSubtitle": "Полезные и вкусные рецепты",
+  "allMealsLoadError": "Не удалось загрузить блюда.",
+  "allMealsEmpty": "Блюда пока не добавлены.",
+  "allMealsNoResults": "По вашему запросу ничего не найдено.",
+  "allMealsRetry": "Повторить"
 }

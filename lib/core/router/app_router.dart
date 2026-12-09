@@ -18,12 +18,13 @@ import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/dietitian_invites/presentation/dietitian_invites_page.dart';
 import '../../features/favorites/presentation/bloc/favorites_bloc.dart';
 import '../../features/favorites/presentation/pages/favorite_page.dart';
-import '../../features/home/domain/entities/meal_of_the_day_entity.dart';
 import '../../features/home/domain/entities/recent_product_entity.dart';
 import '../../features/home/presentation/bloc/home_bloc.dart';
 import '../../features/home/presentation/pages/main_page.dart';
 import '../../features/home/presentation/pages/recent_products_page.dart';
-import '../../features/home/presentation/pages/recipe_page.dart';
+import '../../features/meal/presentation/bloc/all_meals/all_meals_bloc.dart';
+import '../../features/meal/presentation/pages/all_meals_page.dart';
+import '../../features/meal/presentation/pages/recipe_page.dart';
 import '../../features/onboard/screen/onboarding_screen.dart';
 import '../../features/profile/presentation/pages/about_us_page.dart';
 import '../../features/profile/presentation/pages/patient_code_page.dart';
@@ -38,6 +39,7 @@ import '../enums/otp_verify_mode.dart';
 import '../enums/terms_type.dart';
 import '../storage/onboarding_storage.dart';
 import 'app_routes.dart';
+import 'recipe_route_extra.dart';
 
 class GoRouterRefreshStream extends ChangeNotifier {
   late final StreamSubscription _subscription;
@@ -77,11 +79,6 @@ class AppRouter {
 
     debugLogDiagnostics: false,
 
-    // Router yalnız session statusuna təsir edən
-    // state-lərdə refresh olunur.
-    //
-    // AuthLoading / AuthError / AuthOtpResent kimi
-    // state-lər router-i refresh etmir.
     refreshListenable: GoRouterRefreshStream(
       authBloc.stream.where(
         (state) =>
@@ -122,9 +119,6 @@ class AppRouter {
 
       // ========================================================
       // 2. LOGIN OLUNMUŞ USER
-      //
-      // ÇOX VACİB:
-      // Bu yoxlama splash yoxlamasından ƏVVƏL olmalıdır.
       // ========================================================
 
       if (authState is AuthAuthenticated) {
@@ -137,14 +131,10 @@ class AppRouter {
         // ------------------------------------------------------
 
         if (!isProfileCompleted) {
-          // Artıq complete profile səhifəsindəyiksə,
-          // redirect etmə.
           if (location == AppRoutes.completeProfile) {
             return null;
           }
 
-          // User harada olursa olsun,
-          // profil tamamlanana qədər buraya göndər.
           return AppRoutes.completeProfile;
         }
 
@@ -152,19 +142,14 @@ class AppRouter {
         // PROFİL TAMAMLANIB
         // ------------------------------------------------------
 
-        // App təzə açılıb və splash-dadırsa
         if (location == AppRoutes.splash) {
           return AppRoutes.home;
         }
 
-        // Profil tamamlanıbsa complete-profile-a
-        // yenidən girməsinə icazə vermə.
         if (location == AppRoutes.completeProfile) {
           return AppRoutes.home;
         }
 
-        // Login olmuş user auth səhifələrinə
-        // keçməyə çalışırsa Home-a göndər.
         if (_authPages.contains(location)) {
           return AppRoutes.home;
         }
@@ -361,20 +346,50 @@ class AppRouter {
       ),
 
       // ========================================================
+      // ALL MEALS
+      // ========================================================
+      GoRoute(
+        path: AppRoutes.allMeals,
+        builder: (context, state) {
+          return BlocProvider<AllMealsBloc>(
+            create: (_) => sl<AllMealsBloc>()..add(const AllMealsRequested()),
+            child: AllMealsPage(
+              onRecipePressed: (meal) {
+                context.push(
+                  AppRoutes.recipe,
+                  extra: RecipeRouteExtra(meal: meal),
+                );
+              },
+            ),
+          );
+        },
+      ),
+
+      // ========================================================
       // RECIPE
       // ========================================================
       GoRoute(
         path: AppRoutes.recipe,
-        builder: (_, state) {
+        builder: (context, state) {
           final extra = state.extra;
 
-          if (extra is! MealOfTheDayEntity) {
-            return const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
+          if (extra is RecipeRouteExtra) {
+            return RecipePage(
+              meal: extra.meal,
+              isMealOfTheDay: extra.isMealOfTheDay,
             );
           }
 
-          return RecipePage(meal: extra);
+          return ErrorPage(
+            type: ErrorType.notFound,
+            onBack: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRoutes.home);
+              }
+            },
+          );
         },
       ),
 
@@ -415,6 +430,7 @@ class AppRouter {
           );
         },
       ),
+
       // ========================================================
       // PATIENT CODE
       // ========================================================

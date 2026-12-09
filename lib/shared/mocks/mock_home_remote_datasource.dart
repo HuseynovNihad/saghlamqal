@@ -1,8 +1,7 @@
 import '../../features/home/data/datasource/home_remote_datasource.dart';
 import '../../features/home/data/models/daily_goal_model.dart';
 import '../../features/home/data/models/hydration_model.dart';
-import '../../features/home/data/models/ingredient_model.dart';
-import '../../features/home/data/models/meal_of_the_day_model.dart';
+
 import '../../features/home/data/models/recent_product_model.dart';
 import 'mock_delay.dart';
 
@@ -114,42 +113,5 @@ class MockHomeRemoteDataSource implements HomeRemoteDataSource {
             .toIso8601String(),
       ),
     ];
-  }
-
-  @override
-  Future<MealOfTheDayModel> getMealOfTheDay() async {
-    await MockDelay.wait();
-    return MealOfTheDayModel(
-      id: 1,
-      tag: 'QİDA MADDƏLƏRİ İLƏ ZƏNGİN',
-      title: 'Avokado və Qızılbalıq Güclü Qabı',
-      imageUrl:
-          'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80',
-      kcal: 420,
-      timeMinutes: 15,
-      description:
-          'Günortadan sonra yuxu zamanı enerji səviyyənizi qorumaq üçün Omega-3 və liflə zəngindir.',
-      protein: 35,
-      carbs: 28,
-      fat: 18,
-      servings: 2,
-      ingredients: const [
-        IngredientModel(name: 'Qızılbalıq filesi', amount: '200q'),
-        IngredientModel(name: 'Avokado', amount: '1 ədəd'),
-        IngredientModel(name: 'Quinoa', amount: '80q'),
-        IngredientModel(name: 'Gilas pomidor', amount: '100q'),
-        IngredientModel(name: 'Zeytun yağı', amount: '2 xörək qaşığı'),
-        IngredientModel(name: 'Limon suyu', amount: '1 xörək qaşığı'),
-        IngredientModel(name: 'Duz və istiot', amount: 'dad üzrə'),
-      ],
-      steps: const [
-        'Quinoa-nı 2 qat su ilə bişirin, 15 dəqiqə saxlayın.',
-        'Qızılbalıq filesini duz və istiotla ədviyyatlayın.',
-        'Tavada zeytun yağında hər tərəfi 3-4 dəqiqə qızardın.',
-        'Avokadonu dilimlərə kəsin, limon suyu əlavə edin.',
-        'Qabda quinoa, qızılbalıq, avokado və pomidoru düzün.',
-        'Üzərinə zeytun yağı süzün və servis edin.',
-      ],
-    );
   }
 }

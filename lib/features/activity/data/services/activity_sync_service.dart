@@ -31,7 +31,7 @@ class ActivitySyncResult {
   bool get isUnavailable => status == ActivitySyncStatus.unavailable;
   bool get hasIncompleteData => status == ActivitySyncStatus.incompleteData;
   bool get hasLocalActivity => activity?.isLocalOnly == true;
-  bool get didSyncBackend => isSuccess && !hasLocalActivity;
+  bool get didSyncBackend => isSuccess && activity != null && !hasLocalActivity;
 }
 
 class ActivitySyncService {
@@ -82,40 +82,9 @@ class ActivitySyncService {
         'calories=${snapshot.activeCalories}',
       );
 
-      final distance = snapshot.distanceMeters;
-      final calories = snapshot.activeCalories;
-      if (!snapshot.canSync ||
-          snapshot.steps < 0 ||
-          distance == null ||
-          !distance.isFinite ||
-          distance < 0 ||
-          calories == null ||
-          !calories.isFinite ||
-          calories < 0) {
-        return ActivitySyncResult(
-          status: ActivitySyncStatus.incompleteData,
-          snapshot: snapshot,
-        );
-      }
-
       if (!snapshot.canSyncToBackend) {
-        final localActivity = ActivityEntity(
-          id: 'local-${snapshot.source}-${snapshot.date.toIso8601String()}',
-          date: snapshot.date,
-          steps: snapshot.steps,
-          distanceMeters: distance,
-          activeCalories: calories,
-          source: snapshot.source,
-          isDistanceEstimated: snapshot.isDistanceEstimated,
-          isCaloriesEstimated: snapshot.isCaloriesEstimated,
-          calorieEstimateUsesDefaultWeight:
-              snapshot.calorieEstimateUsesDefaultWeight,
-          isLocalOnly: true,
-        );
-        debugPrint('[ActivitySync] Local estimate only; backend PUT skipped');
         return ActivitySyncResult(
           status: ActivitySyncStatus.incompleteData,
-          activity: localActivity,
           snapshot: snapshot,
         );
       }
@@ -123,9 +92,18 @@ class ActivitySyncService {
       final activity = await syncDailyActivityUseCase(
         date: snapshot.date,
         steps: snapshot.steps,
-        distanceMeters: distance,
-        activeCalories: calories,
+        distanceMeters: snapshot.distanceMeters,
+        activeCalories: snapshot.activeCalories,
         source: snapshot.source,
+        isDistanceEstimated: snapshot.hasDistance
+            ? snapshot.isDistanceEstimated
+            : null,
+        isCaloriesEstimated: snapshot.hasCalories
+            ? snapshot.isCaloriesEstimated
+            : null,
+        calorieEstimateUsesDefaultWeight: snapshot.hasEstimatedCalories
+            ? snapshot.calorieEstimateUsesDefaultWeight
+            : null,
       );
       return ActivitySyncResult(
         status: ActivitySyncStatus.success,

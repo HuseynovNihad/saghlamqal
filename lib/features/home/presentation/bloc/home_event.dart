@@ -10,15 +10,12 @@ final class HomeStarted extends HomeEvent {
 
 final class HomeAddWaterPressed extends HomeEvent {
   final double amount;
+
   const HomeAddWaterPressed({required this.amount});
 }
 
 final class HomeRecentProductsRequested extends HomeEvent {
   const HomeRecentProductsRequested();
-}
-
-final class HomeMealOfTheDayRequested extends HomeEvent {
-  const HomeMealOfTheDayRequested();
 }
 
 final class HomeRefreshRecent extends HomeEvent {

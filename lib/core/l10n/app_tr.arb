@@ -548,5 +548,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "activityGoalValidation": "1.000 ile 50.000 arasında bir değer girin",
+  "activityLocalOnly": "Aktivite bu cihazda gösteriliyor ve henüz eşitlenmedi.",
+  "homeHealthyMeals": "Sağlıklı yemekler",
+  "allMealsTitle": "Tüm yemekler",
+  "allMealsSearchHint": "Yemek ara...",
+  "allMealsSubtitle": "Sağlıklı ve lezzetli tarifler",
+  "allMealsLoadError": "Yemekler yüklenemedi.",
+  "allMealsEmpty": "Henüz yemek eklenmedi.",
+  "allMealsNoResults": "Aramanıza uygun yemek bulunamadı.",
+  "allMealsRetry": "Tekrar dene"
 }

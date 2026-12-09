@@ -23,7 +23,7 @@ class ScanAppBar extends StatelessWidget {
               child: Container(
                 padding: 12.p,
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   borderRadius: 16.br,
                 ),
                 child: const Icon(
@@ -45,7 +45,7 @@ class ScanAppBar extends StatelessWidget {
               child: Container(
                 padding: 12.p,
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   borderRadius: 16.br,
                 ),
                 child: const Icon(

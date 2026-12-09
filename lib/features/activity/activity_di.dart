@@ -28,7 +28,6 @@ Future<void> initActivity(
   GetIt sl, {
   Future<double?> Function()? weightKgProvider,
 }) async {
-
   sl.registerLazySingleton<ActivityStorage>(
     () => ActivityStorage(sl<SharedPreferences>()),
   );

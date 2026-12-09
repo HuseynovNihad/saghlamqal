@@ -176,24 +176,17 @@ class ActivitySummaryCard extends StatelessWidget {
                     style: AppTextStyles.caption,
                   ),
                 ],
-
-                // if (state.isCaloriesEstimated == true) ...[
-                //   SizedBox(height: 8.h),
-                //   Text(
-                //     state.calorieEstimateUsesDefaultWeight == true
-                //         ? context.l10n.activityDefaultWeightNote
-                //         : context.l10n.activityEstimated,
-                //     style: AppTextStyles.caption,
-                //   ),
-                // ],
-                if ((state.syncStatus == ActivitySyncStatus.incompleteData &&
-                        state.isCaloriesEstimated != true) ||
+                if (state.syncStatus == ActivitySyncStatus.incompleteData ||
                     state.syncStatus == ActivitySyncStatus.failed) ...[
                   SizedBox(height: 13.h),
                   _message(
                     state.syncStatus == ActivitySyncStatus.failed
-                        ? context.l10n.activitySyncFailedLocal
-                        : context.l10n.activityIncomplete,
+                        ? (state.hasLocalActivity
+                              ? context.l10n.activitySyncFailedLocal
+                              : context.l10n.activitySyncFailed)
+                        : (state.hasLocalActivity
+                              ? context.l10n.activityIncomplete
+                              : context.l10n.activityIncompleteNoSteps),
                     action: context.l10n.activityRetry,
                     onPressed: state.isSyncing ? null : () => _retry(context),
                   ),

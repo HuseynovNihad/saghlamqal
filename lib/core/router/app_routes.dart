@@ -17,6 +17,7 @@ abstract final class AppRoutes {
   static const String recentProducts = '/recent-products';
   static const String photoScan = '/photo-scan';
   static const String recipe = '/recipe';
+  static const String allMeals = '/all-meals';
   static const String termsOfService = '/terms-of-service';
   static const String privacyPolicy = '/privacy-policy';
   static const String aboutUs = '/about-us';

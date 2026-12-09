@@ -1319,7 +1319,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get activityLocalOnly =>
-      'Təxmini aktivlik bu cihazda göstərilir. Server tarixçəsinə yazılmayıb.';
+      'Aktivlik bu cihazda göstərilir. Serverlə sinxronlaşdırılmayıb.';
 
   @override
   String get activityIncomplete =>
@@ -1426,11 +1426,35 @@ class AppLocalizationsAz extends AppLocalizations {
       'Gündəlik neçə addım atmağı hədəfləyirsiniz?';
 
   @override
-  String get activityGoalValidation => '1–999999 arası dəyər daxil edin';
+  String get activityGoalValidation => '1 000–50 000 arası dəyər daxil edin';
 
   @override
   String get activityStepCount => 'Addım sayı';
 
   @override
   String get activitySave => 'Yadda saxla';
+
+  @override
+  String get homeHealthyMeals => 'Sağlam yeməklər';
+
+  @override
+  String get allMealsTitle => 'Bütün yeməklər';
+
+  @override
+  String get allMealsSearchHint => 'Yemək axtar...';
+
+  @override
+  String get allMealsSubtitle => 'Sağlam və dadlı reseptlər';
+
+  @override
+  String get allMealsLoadError => 'Yeməkləri yükləmək mümkün olmadı.';
+
+  @override
+  String get allMealsEmpty => 'Hələ heç bir yemək əlavə edilməyib.';
+
+  @override
+  String get allMealsNoResults => 'Axtarışınıza uyğun yemək tapılmadı.';
+
+  @override
+  String get allMealsRetry => 'Yenidən cəhd et';
 }

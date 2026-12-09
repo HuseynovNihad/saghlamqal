@@ -13,6 +13,9 @@ extension ActivityMapper on ActivityModel {
       lastSyncedAt: lastSyncedAt,
       createdAt: createdAt,
       updatedAt: updatedAt,
+      isDistanceEstimated: isDistanceEstimated,
+      isCaloriesEstimated: isCaloriesEstimated,
+      calorieEstimateUsesDefaultWeight: calorieEstimateUsesDefaultWeight,
     );
   }
 }

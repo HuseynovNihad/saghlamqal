@@ -49,25 +49,33 @@ class ActivityHistoryCard extends StatelessWidget {
         byDate[ActivityDateUtils.key(item.date)] = item.steps;
       }
     }
-    final snapshot = state.todayHealthSnapshot;
+    final current = state.displayedTodayActivity;
     final localInRange =
-        state.isHealthConnected &&
-        snapshot != null &&
+        current != null &&
         dates.any(
           (day) =>
-              ActivityDateUtils.key(day) ==
-              ActivityDateUtils.key(snapshot.date),
+              ActivityDateUtils.key(day) == ActivityDateUtils.key(current.date),
         );
-    if (localInRange) {
-      byDate[ActivityDateUtils.key(snapshot.date)] = snapshot.steps;
+    if (current != null && localInRange) {
+      byDate[ActivityDateUtils.key(current.date)] = current.steps;
     }
+    final today = ActivityDateUtils.dateOnly(DateTime.now());
+    final recorded = dates
+        .map(
+          (day) =>
+              !ActivityDateUtils.dateOnly(day).isAfter(today) &&
+              byDate.containsKey(ActivityDateUtils.key(day)),
+        )
+        .toList();
     final values = dates
-        .map((date) => byDate[ActivityDateUtils.key(date)] ?? 0)
+        .map(
+          (date) => ActivityDateUtils.dateOnly(date).isAfter(today)
+              ? 0
+              : byDate[ActivityDateUtils.key(date)] ?? 0,
+        )
         .toList();
     final total = values.fold<int>(0, (sum, steps) => sum + steps);
-    final recordedDays = dates
-        .where((day) => byDate.containsKey(ActivityDateUtils.key(day)))
-        .length;
+    final recordedDays = recorded.where((hasRecord) => hasRecord).length;
     final average = recordedDays == 0 ? 0 : (total / recordedDays).round();
     final loaded =
         _matchesSelectedRange &&
@@ -98,11 +106,11 @@ class ActivityHistoryCard extends StatelessWidget {
               ),
               Expanded(
                 child: Text(
-                  ActivityDateUtils.periodLabel(
-                    selectedDate,
-                    period,
-                    locale: Localizations.localeOf(context).toString(),
-                  ),
+                  dates.isEmpty || period == ActivityPeriod.month
+                      ? MaterialLocalizations.of(
+                          context,
+                        ).formatMonthYear(selectedDate)
+                      : '${MaterialLocalizations.of(context).formatShortDate(dates.first)} – ${MaterialLocalizations.of(context).formatShortDate(dates.last)}',
                   textAlign: TextAlign.center,
                   style: AppTextStyles.bodyMedium.copyWith(
                     color: AppColors.headline,
@@ -152,10 +160,8 @@ class ActivityHistoryCard extends StatelessWidget {
             ActivityBarChart(
               dates: dates,
               values: values,
-              recorded: dates
-                  .map((day) => byDate.containsKey(ActivityDateUtils.key(day)))
-                  .toList(),
               monthly: period == ActivityPeriod.month,
+              recorded: recorded,
             ),
           SizedBox(height: 20.h),
           Divider(color: AppColors.borderColor, height: 1),
@@ -165,7 +171,9 @@ class ActivityHistoryCard extends StatelessWidget {
               Expanded(
                 child: _Statistic(
                   label: context.l10n.activityTotalSteps,
-                  value: loaded ? ActivityDateUtils.formatNumber(total) : '—',
+                  value: loaded && recordedDays > 0
+                      ? ActivityDateUtils.formatNumber(total)
+                      : '—',
                 ),
               ),
               Expanded(
@@ -183,7 +191,7 @@ class ActivityHistoryCard extends StatelessWidget {
             context.l10n.activityAverageNote,
             style: AppTextStyles.caption.copyWith(fontSize: 10.sp),
           ),
-          if (localInRange && state.hasLocalActivity) ...[
+          if (loaded && localInRange && state.hasLocalActivity) ...[
             SizedBox(height: 6.h),
             Text(
               context.l10n.activityHistoryLocalNote,

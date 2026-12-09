@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import 'ingredient_entity.dart';
 
-class MealOfTheDayEntity extends Equatable {
+class MealEntity extends Equatable {
   final int id;
   final String tag;
   final String title;
@@ -17,7 +17,7 @@ class MealOfTheDayEntity extends Equatable {
   final List<String> steps;
   final int servings;
 
-  const MealOfTheDayEntity({
+  const MealEntity({
     required this.id,
     required this.tag,
     required this.title,

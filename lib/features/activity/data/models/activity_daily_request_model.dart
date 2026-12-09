@@ -1,9 +1,12 @@
 class ActivityDailyRequestModel {
   final DateTime date;
   final int steps;
-  final double distanceMeters;
-  final double activeCalories;
+  final double? distanceMeters;
+  final double? activeCalories;
   final String source;
+  final bool? isDistanceEstimated;
+  final bool? isCaloriesEstimated;
+  final bool? calorieEstimateUsesDefaultWeight;
 
   const ActivityDailyRequestModel({
     required this.date,
@@ -11,6 +14,9 @@ class ActivityDailyRequestModel {
     required this.distanceMeters,
     required this.activeCalories,
     required this.source,
+    this.isDistanceEstimated,
+    this.isCaloriesEstimated,
+    this.calorieEstimateUsesDefaultWeight,
   });
 
   Map<String, dynamic> toJson() {
@@ -20,6 +26,16 @@ class ActivityDailyRequestModel {
       'distanceMeters': distanceMeters,
       'activeCalories': activeCalories,
       'source': source,
+      'isDistanceEstimated': distanceMeters == null
+          ? null
+          : isDistanceEstimated,
+      'isCaloriesEstimated': activeCalories == null
+          ? null
+          : isCaloriesEstimated,
+      'calorieEstimateUsesDefaultWeight':
+          activeCalories != null && isCaloriesEstimated == true
+          ? calorieEstimateUsesDefaultWeight
+          : null,
     };
   }
 

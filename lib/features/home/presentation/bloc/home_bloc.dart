@@ -4,12 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/daily_goal_entity.dart';
 import '../../domain/entities/hydration_entity.dart';
-import '../../domain/entities/meal_of_the_day_entity.dart';
 import '../../domain/entities/recent_product_entity.dart';
 import '../../domain/usecases/add_water_usecase.dart';
 import '../../domain/usecases/get_daily_goal.dart';
 import '../../domain/usecases/get_hydration_usecase.dart';
-import '../../domain/usecases/get_meal_of_the_day_usecase.dart';
 import '../../domain/usecases/get_recent_products_usecase.dart';
 
 part 'home_event.dart';
@@ -20,24 +18,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final GetHydration _getHydration;
   final AddWater _addWater;
   final GetRecentProductsUseCase _getRecentProducts;
-  final GetMealOfTheDay _getMealOfTheDay;
 
   HomeBloc({
     required GetDailyGoal getDailyGoal,
     required GetHydration getHydration,
     required AddWater addWater,
     required GetRecentProductsUseCase getRecentProducts,
-    required GetMealOfTheDay getMealOfTheDay,
   }) : _getDailyGoal = getDailyGoal,
        _getHydration = getHydration,
        _addWater = addWater,
        _getRecentProducts = getRecentProducts,
-       _getMealOfTheDay = getMealOfTheDay,
        super(const HomeInitial()) {
     on<HomeStarted>(_onHomeStarted);
     on<HomeAddWaterPressed>(_onAddWaterPressed);
     on<HomeRecentProductsRequested>(_onRecentProductsRequested);
-    on<HomeMealOfTheDayRequested>(_onMealOfTheDayRequested);
     on<HomeRefreshRecent>(_onRefreshRecent);
     on<HomeDailyGoalRequested>(_onDailyGoalRequested);
   }
@@ -51,26 +45,23 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     DailyGoalEntity? dailyGoal;
     HydrationEntity? hydration;
     List<RecentProductEntity> recentProducts = [];
-    MealOfTheDayEntity? mealOfTheDay;
+
     try {
       dailyGoal = await _getDailyGoal();
     } catch (e) {
       log('DailyGoal error: $e');
     }
+
     try {
       hydration = await _getHydration();
     } catch (e) {
       log('Hydration error: $e');
     }
+
     try {
       recentProducts = await _getRecentProducts();
     } catch (e) {
       log('RecentProducts error: $e');
-    }
-    try {
-      mealOfTheDay = await _getMealOfTheDay();
-    } catch (e) {
-      log('MealOfTheDay error: $e');
     }
 
     emit(
@@ -78,7 +69,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         dailyGoal: dailyGoal ?? DailyGoalEntity.empty(),
         hydration: hydration ?? HydrationEntity.empty(),
         recentProducts: recentProducts,
-        mealOfTheDay: mealOfTheDay,
       ),
     );
   }
@@ -88,17 +78,21 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     Emitter<HomeState> emit,
   ) async {
     final current = state;
+
     if (current is! HomeLoaded) return;
 
     final addedLiters = event.amount;
+
     final newConsumed = (current.hydration.consumed + addedLiters).clamp(
       0.0,
       current.hydration.dailyGoal,
     );
+
     final newRemaining = (current.hydration.dailyGoal - newConsumed).clamp(
       0.0,
       current.hydration.dailyGoal,
     );
+
     final newPercentage = ((newConsumed / current.hydration.dailyGoal) * 100)
         .clamp(0.0, 100.0);
 
@@ -113,6 +107,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     try {
       final updated = await _addWater(event.amount);
+
       emit(current.copyWith(hydration: updated));
     } catch (_) {
       emit(current.copyWith(hydration: current.hydration));
@@ -124,26 +119,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     Emitter<HomeState> emit,
   ) async {
     final current = state;
+
     if (current is! HomeLoaded) return;
 
     try {
       final recentProducts = await _getRecentProducts();
+
       emit(current.copyWith(recentProducts: recentProducts));
-    } catch (e) {
-      emit(HomeError(message: e.toString()));
-    }
-  }
-
-  Future<void> _onMealOfTheDayRequested(
-    HomeMealOfTheDayRequested event,
-    Emitter<HomeState> emit,
-  ) async {
-    final current = state;
-    if (current is! HomeLoaded) return;
-
-    try {
-      final mealOfTheDay = await _getMealOfTheDay();
-      emit(current.copyWith(mealOfTheDay: mealOfTheDay));
     } catch (e) {
       emit(HomeError(message: e.toString()));
     }
@@ -154,10 +136,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     Emitter<HomeState> emit,
   ) async {
     final current = state;
+
     if (current is! HomeLoaded) return;
 
     try {
       final recentProducts = await _getRecentProducts();
+
       emit(current.copyWith(recentProducts: recentProducts));
     } catch (e) {
       log('RefreshRecent error: $e');
@@ -169,15 +153,18 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     Emitter<HomeState> emit,
   ) async {
     final current = state;
+
     if (current is! HomeLoaded) return;
 
     final results = await Future.wait([
       _getDailyGoal().catchError((e) {
         log('DailyGoalRequested error: $e');
+
         return current.dailyGoal;
       }),
       _getHydration().catchError((e) {
         log('HydrationRequested error: $e');
+
         return current.hydration;
       }),
     ]);

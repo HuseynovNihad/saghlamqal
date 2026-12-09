@@ -10,6 +10,7 @@ import '../../features/dietitian_invites/dietitian_invites_di.dart';
 import '../../features/dietitians/dietitians_di.dart';
 import '../../features/favorites/favorite_di.dart';
 import '../../features/home/home_di.dart';
+import '../../features/meal/meal_di.dart';
 import '../../features/scan/scan_di.dart';
 import '../../features/water_reminder/data/services/water_reminder_service.dart';
 import '../../features/water_reminder/water_reminder_di.dart';
@@ -23,7 +24,6 @@ import '../storage/token_storage.dart';
 final sl = GetIt.instance;
 
 Future<void> init() async {
-
   final prefs = await SharedPreferences.getInstance();
 
   sl.registerLazySingleton<SharedPreferences>(() => prefs);
@@ -46,6 +46,8 @@ Future<void> init() async {
 
   await initHome(sl);
 
+  await initMeal(sl);
+
   await initProfile(sl);
 
   await initActivity(
@@ -54,6 +56,7 @@ Future<void> init() async {
       final profile = await sl<GetPatientProfileUseCase>()().timeout(
         const Duration(seconds: 5),
       );
+
       return profile.currentWeight;
     },
   );
@@ -74,7 +77,6 @@ Future<void> init() async {
       },
     ),
   );
-
 
   await initDietitianInvites(sl);
 

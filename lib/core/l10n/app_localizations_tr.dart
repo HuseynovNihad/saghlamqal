@@ -1321,7 +1321,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activityLocalOnly =>
-      'Tahmini aktivite yalnızca bu cihazda gösterilir. Sunucu geçmişine kaydedilmedi.';
+      'Aktivite bu cihazda gösteriliyor ve henüz eşitlenmedi.';
 
   @override
   String get activityIncomplete => 'Adımlar okundu. Bazı veriler mevcut değil.';
@@ -1425,11 +1425,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get activityGoalPrompt => 'Günde kaç adım atmayı hedefliyorsunuz?';
 
   @override
-  String get activityGoalValidation => '1–999999 arasında bir değer girin';
+  String get activityGoalValidation =>
+      '1.000 ile 50.000 arasında bir değer girin';
 
   @override
   String get activityStepCount => 'Adım sayısı';
 
   @override
   String get activitySave => 'Kaydet';
+
+  @override
+  String get homeHealthyMeals => 'Sağlıklı yemekler';
+
+  @override
+  String get allMealsTitle => 'Tüm yemekler';
+
+  @override
+  String get allMealsSearchHint => 'Yemek ara...';
+
+  @override
+  String get allMealsSubtitle => 'Sağlıklı ve lezzetli tarifler';
+
+  @override
+  String get allMealsLoadError => 'Yemekler yüklenemedi.';
+
+  @override
+  String get allMealsEmpty => 'Henüz yemek eklenmedi.';
+
+  @override
+  String get allMealsNoResults => 'Aramanıza uygun yemek bulunamadı.';
+
+  @override
+  String get allMealsRetry => 'Tekrar dene';
 }

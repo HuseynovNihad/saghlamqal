@@ -1,12 +1,10 @@
 import '../../domain/entities/daily_goal_entity.dart';
 import '../../domain/entities/hydration_entity.dart';
-import '../../domain/entities/meal_of_the_day_entity.dart';
 import '../../domain/entities/recent_product_entity.dart';
 import '../../domain/repositories/home_repository.dart';
 import '../datasource/home_remote_datasource.dart';
 import '../mappers/daily_goal_mapper.dart';
 import '../mappers/hydration_mapper.dart';
-import '../mappers/meal_of_the_day_mapper.dart';
 import '../mappers/recent_product_mapper.dart';
 
 class HomeRepositoryImpl implements HomeRepository {
@@ -36,11 +34,5 @@ class HomeRepositoryImpl implements HomeRepository {
   Future<List<RecentProductEntity>> getRecentProducts() async {
     final models = await _remoteDataSource.getRecentProducts();
     return models.map(RecentProductMapper.toEntity).toList();
-  }
-
-  @override
-  Future<MealOfTheDayEntity> getMealOfTheDay() async {
-    final model = await _remoteDataSource.getMealOfTheDay();
-    return MealOfTheDayMapper.toEntity(model);
   }
 }
