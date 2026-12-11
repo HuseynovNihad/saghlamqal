@@ -34,6 +34,19 @@ class MyApp extends StatelessWidget {
                 title: 'SağlamQal',
                 routerConfig: AppRouter.router,
 
+                builder: (context, child) {
+                  final mediaQuery = MediaQuery.of(context);
+
+                  return MediaQuery(
+                    data: mediaQuery.copyWith(
+                      textScaler: mediaQuery.textScaler.clamp(
+                        maxScaleFactor: 1.0,
+                      ),
+                    ),
+                    child: child ?? const SizedBox.shrink(),
+                  );
+                },
+
                 locale: language?.locale,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,

@@ -345,10 +345,10 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.borderColor.withOpacity(0.6)),
+        border: Border.all(color: AppColors.borderColor.withValues(alpha: 0.6)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.022),
+            color: Colors.black.withValues(alpha: 0.022),
             blurRadius: 12,
             offset: const Offset(0, 3),
           ),
@@ -363,7 +363,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.secondary.withOpacity(0.09),
+                  color: AppColors.secondary.withValues(alpha: 0.09),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: const Icon(
@@ -381,7 +381,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.secondary.withOpacity(0.07),
+                  color: AppColors.secondary.withValues(alpha: 0.07),
                   borderRadius: BorderRadius.circular(100),
                 ),
                 child: Row(
@@ -482,10 +482,10 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.borderColor.withOpacity(0.65)),
+        border: Border.all(color: AppColors.borderColor.withValues(alpha: 0.65)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.022),
+            color: Colors.black.withValues(alpha: 0.022),
             blurRadius: 14,
             offset: const Offset(0, 4),
           ),
@@ -501,7 +501,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.secondary.withOpacity(0.09),
+                  color: AppColors.secondary.withValues(alpha: 0.09),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Icon(icon, color: AppColors.secondary, size: 20),
@@ -540,7 +540,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
 
           const SizedBox(height: 20),
 
-          Container(height: 1, color: AppColors.borderColor.withOpacity(0.55)),
+          Container(height: 1, color: AppColors.borderColor.withValues(alpha: 0.55)),
 
           const SizedBox(height: 20),
 
@@ -574,7 +574,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
               decoration: BoxDecoration(
-                color: AppColors.secondary.withOpacity(0.08),
+                color: AppColors.secondary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(100),
               ),
               child: Text(
@@ -611,7 +611,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
               fontWeight: FontWeight.w500,
             ),
             hintStyle: TextStyle(
-              color: AppColors.bodyText.withOpacity(0.55),
+              color: AppColors.bodyText.withValues(alpha: 0.55),
               fontSize: 13,
             ),
             border: OutlineInputBorder(
@@ -669,9 +669,9 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       decoration: BoxDecoration(
-        color: AppColors.secondary.withOpacity(0.05),
+        color: AppColors.secondary.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.secondary.withOpacity(0.11)),
+        border: Border.all(color: AppColors.secondary.withValues(alpha: 0.11)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -680,7 +680,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: AppColors.secondary.withOpacity(0.09),
+              color: AppColors.secondary.withValues(alpha: 0.09),
               shape: BoxShape.circle,
             ),
             child: const Icon(

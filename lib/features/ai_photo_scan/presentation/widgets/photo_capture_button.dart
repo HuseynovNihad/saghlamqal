@@ -49,7 +49,7 @@ class PhotoCaptureButton extends StatelessWidget {
                           color: Colors.black54,
                         ),
                       )
-                    : SizedBox.shrink()
+                    : SizedBox.shrink(),
               ),
             ),
             // _SideButton(
@@ -87,7 +87,7 @@ class _SideButton extends StatelessWidget {
             width: 78,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.35),
+              color: Colors.black.withValues(alpha: 0.35),
               borderRadius: 16.br,
             ),
             child: Column(

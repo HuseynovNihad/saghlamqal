@@ -35,10 +35,7 @@ class RecentProductEntity extends Equatable {
     this.favoriteId,
   });
 
-  RecentProductEntity copyWith({
-    bool? isFavorite,
-    String? favoriteId,
-  }) {
+  RecentProductEntity copyWith({bool? isFavorite, String? favoriteId}) {
     return RecentProductEntity(
       id: id,
       icon: icon,

@@ -97,7 +97,7 @@ class _GridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final gridPaint = Paint()
-      ..color = Colors.white.withOpacity(0.15)
+      ..color = Colors.white.withValues(alpha: 0.15)
       ..strokeWidth = 0.8;
 
     for (int i = 1; i < 12; i++) {
@@ -110,7 +110,7 @@ class _GridPainter extends CustomPainter {
     }
 
     final borderPaint = Paint()
-      ..color = Colors.white.withOpacity(0.25)
+      ..color = Colors.white.withValues(alpha: 0.25)
       ..strokeWidth = borderStrokeWidth
       ..style = PaintingStyle.stroke;
 
@@ -237,7 +237,7 @@ class _CornerPainter extends CustomPainter {
       canvas.drawPath(
         path,
         Paint()
-          ..color = color.withOpacity(g.opacity)
+          ..color = color.withValues(alpha: g.opacity)
           ..strokeWidth = g.width
           ..strokeCap = StrokeCap.round
           ..style = PaintingStyle.stroke
